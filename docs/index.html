@@ -308,21 +308,21 @@
     /* ── Brass: anything you press, in the cabinet finish. Engraved ink and
        a lit top edge; it catches the light rather than lifting. Not inside
        a demo stage that wears another finish. ── */
-    [data-finish="cabinet"] :is(.wal-btn-primary, .site-mode):not(.site-finish-stage:not([data-finish="cabinet"]) *) {
+    [data-finish="cabinet"] :is(.wal-btn-primary, .site-mode):not(:is(.site-finish-stage, .site-studio-stage):not([data-finish="cabinet"]) *) {
       color: var(--site-brass-ink);
       background: var(--site-brushed);
       border: 1px solid var(--site-brass-lo);
       box-shadow: inset 0 1px 0 oklch(1 0 0 / .55), inset 0 -1px 0 oklch(0.3 0.05 60 / .2), 0 1px 2px oklch(0.2 0.03 50 / .3);
       text-shadow: 0 1px 0 oklch(1 0 0 / .35);
     }
-    [data-finish="cabinet"] :is(.wal-btn-primary, .site-mode):not(.site-finish-stage:not([data-finish="cabinet"]) *):hover:not(:disabled) {
+    [data-finish="cabinet"] :is(.wal-btn-primary, .site-mode):not(:is(.site-finish-stage, .site-studio-stage):not([data-finish="cabinet"]) *):hover:not(:disabled) {
       color: var(--site-brass-ink);
       background: linear-gradient(180deg, oklch(0.96 0.05 96), oklch(0.84 0.1 86) 52%, oklch(0.79 0.1 82));
       border-color: var(--site-brass-lo);
       transform: none;
       box-shadow: inset 0 1px 0 oklch(1 0 0 / .6), 0 10px 28px -12px light-dark(oklch(0.55 0.1 70 / .55), oklch(0.86 0.12 84 / .6));
     }
-    [data-finish="cabinet"] :is(.wal-btn-primary, .site-mode):not(.site-finish-stage:not([data-finish="cabinet"]) *):active:not(:disabled) {
+    [data-finish="cabinet"] :is(.wal-btn-primary, .site-mode):not(:is(.site-finish-stage, .site-studio-stage):not([data-finish="cabinet"]) *):active:not(:disabled) {
       translate: 0 1px;
       box-shadow: inset 0 2px 5px oklch(0.3 0.05 60 / .35);
     }
@@ -645,6 +645,40 @@
     .site-photo-steps { margin: 0; padding-inline-start: 1.25rem; list-style: decimal; display: grid; gap: .4rem; font-size: var(--wal-text-sm); color: var(--wal-text-soft); max-inline-size: 70ch; }
 
     /* ── Finishes, light and dark ── */
+    /* ── Studio ── */
+    .site-studio { display: grid; grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+    .site-studio-controls { display: grid; gap: 1rem; position: sticky; inset-block-start: 5rem; }
+    .site-studio-group { display: grid; gap: .55rem; margin: 0; padding: .9rem 1rem 1rem; border: var(--wal-border); border-radius: var(--wal-radius); }
+    .site-studio-group legend { padding-inline: .35rem; font-family: var(--wal-font-label); font-size: var(--wal-text-xs); letter-spacing: var(--wal-tracking-label); text-transform: uppercase; color: var(--wal-text-muted); }
+    .site-studio-dial { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
+    .site-studio-dial input { inline-size: 100%; accent-color: var(--wal-accent); }
+    .site-studio-dial output { font-family: var(--wal-font-mono); font-size: var(--wal-text-xs); text-align: end; color: var(--wal-text); font-variant-numeric: tabular-nums; }
+    .site-studio-pick { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
+    .site-studio-pick select { font: inherit; color: var(--wal-text); background: var(--wal-surface); border: var(--wal-hairline) solid var(--wal-line-input); border-radius: var(--wal-radius-sm); padding: .35rem .5rem; min-block-size: 2.25rem; }
+    .site-link-btn { font: inherit; color: var(--wal-accent-ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+    .site-studio-out { display: grid; gap: 1rem; min-inline-size: 0; }
+    /* The stage is a page of its own: walnut's base styles, not this site's, so
+       the headline voice and the type scale show as any page would get them. */
+    .site-studio-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--wal-space-md); padding: var(--wal-space-lg); background: var(--wal-bg); color: var(--wal-text); border: var(--wal-border); border-radius: var(--wal-radius-lg); font-size: var(--wal-text-base); }
+    .site-studio-lead { grid-column: 1 / -1; display: grid; gap: var(--wal-space-sm); }
+    .site-studio-stage :is(h2, h3) { margin: 0; font-family: var(--wal-display-face, var(--wal-font-display)); font-stretch: 100%; font-weight: var(--wal-display-weight); font-style: var(--wal-display-style, normal); text-transform: var(--wal-display-case, none); line-height: var(--wal-display-leading); }
+    .site-studio-stage h2 { font-size: var(--wal-text-3xl); letter-spacing: calc(var(--wal-display-tracking) * 0.667em); }
+    .site-studio-stage h3 { font-size: var(--wal-text-lg); letter-spacing: calc(var(--wal-display-tracking) * 0.333em); }
+    .site-studio-stage p { margin: 0; font-size: var(--wal-text-base); }
+    .site-studio-stage .wal-card { display: grid; gap: var(--wal-space-sm); align-content: start; }
+    .site-studio-stage .wal-table { inline-size: 100%; }
+    .site-studio-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+    .site-studio-checks div { padding: .7rem .9rem; border: var(--wal-border); border-radius: var(--wal-radius-sm); }
+    .site-studio-checks dt { font-family: var(--wal-font-label); font-size: var(--wal-text-xs); letter-spacing: var(--wal-tracking-label); text-transform: uppercase; color: var(--wal-text-muted); }
+    .site-studio-checks dd { margin: .2rem 0 0; font-weight: 600; color: var(--wal-text); }
+    .site-studio-checks dd[data-state="warn"] { color: var(--wal-warn-ink); }
+    .site-studio-checks dd[data-state="good"] { color: var(--wal-good-ink); }
+    #studio-css { max-block-size: 18rem; overflow: auto; }
+    @media (max-width: 860px) {
+      .site-studio, .site-studio-stage, .site-studio-checks { grid-template-columns: minmax(0, 1fr); }
+      .site-studio-controls { position: static; }
+    }
+
     .site-finish-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
     .site-finish-stage .wal-card { display: grid; gap: .8rem; align-content: start; }
     .site-finish-stage .wal-card > :is(p, h3) { margin: 0; }
@@ -1495,6 +1529,104 @@
 :root { --wal-corner-shape: squircle; }</pre>
               </div>
               <p class="site-muted">Squircle and bevel corners show in Chrome and Edge. Other browsers keep round corners.</p>
+            </div>
+          </section>
+
+          <section data-tab="Studio" id="theming-studio">
+            <div class="site-studio">
+              <form class="site-studio-controls" id="studio-form" aria-label="Studio dials">
+                <div class="site-seg-field">
+                  <span class="site-muted" id="studio-finish-label">Start from</span>
+                  <div class="site-seg" role="group" aria-labelledby="studio-finish-label" data-studio-finish>
+                    <button type="button" value="soft" aria-pressed="true">Soft</button>
+                    <button type="button" value="catalogue" aria-pressed="false">Catalogue</button>
+                    <button type="button" value="editorial" aria-pressed="false">Editorial</button>
+                    <button type="button" value="tactile" aria-pressed="false">Tactile</button>
+                    <button type="button" value="receipt" aria-pressed="false">Receipt</button>
+                  </div>
+                </div>
+                <fieldset class="site-studio-group">
+                  <legend>Type</legend>
+                  <label class="site-studio-dial"><span>Base size</span><input type="range" min="0.875" max="1.25" step="0.0125" data-dial="--wal-type-base"><output></output></label>
+                  <label class="site-studio-dial"><span>Scale ratio</span><input type="range" min="1.1" max="1.5" step="0.005" data-dial="--wal-type-ratio"><output></output></label>
+                  <label class="site-studio-dial"><span>Headline weight</span><input type="range" min="300" max="900" step="10" data-dial="--wal-display-weight"><output></output></label>
+                  <label class="site-studio-dial"><span>Headline tracking</span><input type="range" min="-0.06" max="0.08" step="0.005" data-dial="--wal-display-tracking"><output></output></label>
+                  <label class="site-studio-dial"><span>Headline leading</span><input type="range" min="0.9" max="1.4" step="0.01" data-dial="--wal-display-leading"><output></output></label>
+                  <label class="site-studio-pick"><span>Headline face</span><select data-pick="--wal-display-face">
+                    <option value="">Display</option><option value="var(--wal-font-serif)">Serif</option><option value="var(--wal-font-mono)">Mono</option><option value="var(--wal-font-body)">Body</option>
+                  </select></label>
+                  <label class="site-studio-pick"><span>Headline case</span><select data-pick="--wal-display-case">
+                    <option value="none">As written</option><option value="uppercase">Capitals</option>
+                  </select></label>
+                </fieldset>
+                <fieldset class="site-studio-group">
+                  <legend>Shape</legend>
+                  <label class="site-studio-dial"><span>Room</span><input type="range" min="0.7" max="1.4" step="0.01" data-dial="--wal-density"><output></output></label>
+                  <label class="site-studio-dial"><span>Radius</span><input type="range" min="0" max="28" step="1" data-dial="--wal-radius" data-unit="px"><output></output></label>
+                  <label class="site-studio-dial"><span>Edge</span><input type="range" min="1" max="3" step="0.5" data-dial="--wal-hairline" data-unit="px"><output></output></label>
+                  <label class="site-studio-dial"><span>Press</span><input type="range" min="0" max="8" step="1" data-dial="--wal-press" data-unit="px"><output></output></label>
+                  <label class="site-studio-dial"><span>Shadow</span><input type="range" min="0" max="1.5" step="0.05" data-dial="--wal-elevation"><output></output></label>
+                  <label class="site-studio-pick"><span>Corners</span><select data-pick="--wal-corner-shape">
+                    <option value="">Round</option><option value="squircle">Squircle</option><option value="bevel">Bevel</option>
+                  </select></label>
+                  <label class="site-studio-pick"><span>Rules</span><select data-pick="--wal-rule-style">
+                    <option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option>
+                  </select></label>
+                </fieldset>
+                <fieldset class="site-studio-group">
+                  <legend>Colour</legend>
+                  <label class="site-studio-dial"><span>Glow</span><input type="range" min="0" max="1" step="0.05" data-dial="--wal-wash"><output></output></label>
+                  <label class="site-studio-dial"><span>Restraint</span><input type="range" min="0" max="1" step="0.05" data-dial="--wal-restraint" data-palette><output></output></label>
+                  <p class="site-muted">The palette is the page's. Change it with <button class="site-link-btn" type="button" commandfor="palette-panel" command="show-modal">Edit palette</button>.</p>
+                </fieldset>
+              </form>
+
+              <div class="site-studio-out">
+                <div class="site-seg-field">
+                  <span class="site-muted" id="studio-mode-label">Preview in</span>
+                  <div class="site-seg" role="group" aria-labelledby="studio-mode-label" data-studio-mode>
+                    <button type="button" value="" aria-pressed="true">Page mode</button>
+                    <button type="button" value="light" aria-pressed="false">Light</button>
+                    <button type="button" value="dark" aria-pressed="false">Dark</button>
+                  </div>
+                </div>
+                <div class="site-studio-stage wal-palette" id="studio-stage" data-finish="soft">
+                  <article class="site-studio-lead">
+                    <p class="wal-eyebrow">Issue 07, autumn</p>
+                    <h2>Make the page yours</h2>
+                    <p class="wal-dropcap">Every dial on the left is one walnut token, so what you see here is what any page gets from the same numbers. Drag one and the headline, the room, the edges and the buttons follow together.</p>
+                    <div class="site-actions"><button class="wal-btn wal-btn-primary" type="button">Subscribe</button><button class="wal-btn wal-btn-secondary" type="button">Preview</button><button class="wal-btn wal-btn-ghost" type="button">Later</button></div>
+                    <div class="site-badges"><span class="wal-badge wal-badge-good">Paid</span><span class="wal-badge wal-badge-warn">Due Friday</span><span class="wal-badge wal-badge-bad">Overdue</span><span class="wal-badge wal-badge-info">New</span><span class="wal-chip">Chip</span></div>
+                  </article>
+                  <div class="wal-card">
+                    <h3>Order 2041</h3>
+                    <table class="wal-table">
+                      <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Price</th></tr></thead>
+                      <tbody><tr><td>Oat milk</td><td>2</td><td>$7.98</td></tr><tr><td>Sourdough</td><td>1</td><td>$6.50</td></tr><tr><td>Clementines</td><td>1</td><td>$5.25</td></tr></tbody>
+                    </table>
+                    <div class="wal-metric"><span class="wal-metric-value">$19.73</span><span class="wal-metric-label">Total</span></div>
+                  </div>
+                  <div class="wal-card">
+                    <div class="wal-field"><label class="wal-label" for="studio-email">Email</label><input class="wal-input" id="studio-email" type="email" placeholder="you@example.com"><span class="wal-hint">For the receipt.</span></div>
+                    <label class="wal-label"><input class="wal-check" type="checkbox" checked> Keep me posted</label>
+                  </div>
+                </div>
+
+                <dl class="site-studio-checks" aria-live="polite">
+                  <div><dt>Smallest text</dt><dd data-check="small"></dd></div>
+                  <div><dt>Headline to body</dt><dd data-check="span"></dd></div>
+                  <div><dt>Text contrast</dt><dd data-check="contrast"></dd></div>
+                </dl>
+
+                <div class="site-codebox" role="group" aria-label="Your studio settings as CSS"><pre id="studio-css"></pre>
+                  <div class="site-stack">
+                    <button class="wal-btn wal-btn-secondary wal-btn-sm" type="button" id="studio-copy">Copy</button>
+                    <button class="wal-btn wal-btn-secondary wal-btn-sm" type="button" id="studio-download">Download</button>
+                    <button class="wal-btn wal-btn-ghost wal-btn-sm" type="button" id="studio-reset">Reset</button>
+                  </div>
+                </div>
+                <p class="site-muted">Load the file after walnut.css and put the finish on your html element. It changes that finish everywhere on your site, and keeps the finish's own rules, like Tactile's ledges or Editorial's ruled columns.</p>
+              </div>
             </div>
           </section>
 
@@ -3524,5 +3656,6 @@ walnut.shuffle(materials, () =&gt; showOnly("Wood"));</pre></details>
     }
   </script>
   <script type="module" src="vibes.mjs"></script>
+  <script type="module" src="studio.mjs"></script>
 </body>
 </html>

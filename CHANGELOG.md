@@ -118,6 +118,12 @@ the platform can now draw with no script.
   of a cue, with badge, fill, soft and colour utilities. Measured in
   `test/signals.test.mjs`.
 - **`.wal-dropcap`.**
+- **A studio, in the docs.** Theming → Studio: start from a finish and turn
+  every dial (type base and ratio, headline weight, tracking, leading, face
+  and case, room, radius, edge, press, shadow, corners, rules, glow and
+  restraint) on a live stage, in page mode, light or dark. It reads the
+  smallest text in pixels, the headline-to-body span and the contrast of
+  every text pair, and exports the result as CSS to copy or download.
 
 - **Theming by vibe, in the docs.** Theming → From a vibe offers seven
   vibes, Art Deco to Early web. Each is a palette with display, label and
