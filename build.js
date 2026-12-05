@@ -352,7 +352,7 @@ const DOCS_PAGES = ["index.html"];
    off disk and in public/ alike, so they are copied as they are. sets.mjs is
    also imported by the vibe function (api/vibe.mjs), which Vercel bundles
    from the repo, not from public/. */
-const DOCS_MODULES = ["sets.mjs", "vibes.mjs"];
+const DOCS_MODULES = ["sets.mjs", "vibes.mjs", "studio.mjs"];
 const STYLESHEET_LINKS = /<link rel="stylesheet" href="\.\.\/dist\//g;
 
 /* Two more changes on the way to public/.

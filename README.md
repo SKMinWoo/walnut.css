@@ -226,6 +226,8 @@ A finish is made of these, and you can turn them yourself on any element. They a
 | `--wal-press` | `0px` | The ledge pressables stand on. Above zero, buttons sit on a darker edge of their own colour and sink into it on press. |
 | `--wal-restraint` | `0` | A palette dial: pulls bloom, gold, olive and cool towards the ground's chroma, so the accent is the only colour that speaks. `1` is fully quiet. |
 
+Try them on the docs site under Theming → Studio, which exports what you set as CSS.
+
 `.wal-pressable` gives any element the ledge, sinking on `:active`, `[aria-pressed="true"]` or `.is-pressed`. `.wal-dropcap` sets a drop cap in the display face.
 
 ### Signals
