@@ -39,15 +39,24 @@ body::after {
 }
 
 /* ─── Headings ─── */
+/* The display voice is the finish's: weight, tracking, leading, case and
+   style are tokens (01-tokens.css), so an editorial finish can set light
+   italic headlines and a receipt finish uppercase ones without a rule here.
+   h1 takes the whole tracking, h2 two thirds and h3 a third, as before. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--wal-font-display);
+  /* --wal-display-face is the finish's headline face (a serif for editorial,
+     the mono for receipt); unset, it is the page's display face. */
+  font-family: var(--wal-display-face, var(--wal-font-display));
   color: var(--wal-text);
-  font-weight: 700;
+  font-weight: var(--wal-display-weight);
+  font-style: var(--wal-display-style, normal);
+  text-transform: var(--wal-display-case, none);
+  line-height: var(--wal-display-leading);
 }
 
-h1 { font-size: clamp(var(--wal-text-3xl), 7vw, var(--wal-text-5xl)); letter-spacing: -0.03em; }
-h2 { font-size: clamp(var(--wal-text-2xl), 4.5vw, var(--wal-text-4xl)); letter-spacing: -0.02em; }
-h3 { font-size: var(--wal-text-xl); letter-spacing: -0.01em; }
+h1 { font-size: clamp(var(--wal-text-3xl), 7vw, var(--wal-text-5xl)); letter-spacing: calc(var(--wal-display-tracking) * 1em); }
+h2 { font-size: clamp(var(--wal-text-2xl), 4.5vw, var(--wal-text-4xl)); letter-spacing: calc(var(--wal-display-tracking) * 0.667em); }
+h3 { font-size: var(--wal-text-xl); letter-spacing: calc(var(--wal-display-tracking) * 0.333em); }
 h4 { font-size: var(--wal-text-lg); }
 h5 { font-size: var(--wal-text-md); }
 h6 { font-size: var(--wal-text-base); text-transform: uppercase; letter-spacing: 0.08em; }

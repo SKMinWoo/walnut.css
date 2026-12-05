@@ -97,6 +97,28 @@ the platform can now draw with no script.
 
 ### Added
 
+- **Three new finishes: Editorial, Tactile and Receipt.** Editorial is a
+  magazine (serif headlines on a perfect fourth, cards as columns under a
+  rule), Tactile a toy (squircles, heavy headlines, a ledge to press into)
+  and Receipt thermal print (uppercase mono, dashed rules, dense). Each works
+  on every palette in both modes.
+- **Finishes nest.** Any element that names a finish starts from stock, so
+  a finish inside another no longer inherits the outer one's tokens. Soft is
+  now that reset by name.
+- **Voice dials.** `--wal-type-base` and `--wal-type-ratio` drive the type
+  scale, `--wal-density` the spacing scale and component padding, and
+  `--wal-display-face`, `-weight`, `-tracking`, `-leading`, `-case` and
+  `-style` the headlines. `--wal-rule-style` dashes or dots the rules. At
+  their stock values the page is exactly as before.
+- **The press.** `--wal-press` stands buttons on a ledge of their own colour
+  that they sink into on `:active`; `.wal-pressable` gives it to anything.
+- **Restraint.** `--wal-restraint` quiets the supporting cues towards the
+  ground, leaving the accent to speak.
+- **Signals.** Good, bad, warn and info, off the script, in the four forms
+  of a cue, with badge, fill, soft and colour utilities. Measured in
+  `test/signals.test.mjs`.
+- **`.wal-dropcap`.**
+
 - **Theming by vibe, in the docs.** Theming → From a vibe offers seven
   vibes, Art Deco to Early web. Each is a palette with display, label and
   body faces, corners, a shadow and a texture to match, and each passes AA
@@ -329,6 +351,10 @@ the platform can now draw with no script.
 
 ### Fixed
 
+- **The build checks that palettes leave finish tokens alone.**
+  `assertPalettesLeaveFinishTokens` in `build.js` now reads every token
+  `07-finish.css` declares and fails the build, naming the palette and the
+  token, when a palette declares one.
 - **The gatefold's notes fold out from under the cover.** They used to
   start turning while the cover was still in flight from the card, on a
   hinge where the cover would land, so the page swung open on its own

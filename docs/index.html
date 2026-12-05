@@ -76,7 +76,7 @@
     }
 
     /* ── Two finishes of this site's own ──
-       walnut ships Catalogue and Soft; these two are written on the same
+       walnut ships five finishes; these two are written on the same
        tokens. Poster: hard edges, a little lift, full glow. Cabinet: eased
        edges, real shadows, brass on anything you press, walnut around
        anything that holds things. */
@@ -135,6 +135,17 @@
     h1 { font-stretch: 116%; font-weight: 820; font-size: clamp(2.75rem, 6.2vw, 5.4rem); line-height: 0.95; letter-spacing: -0.03em; margin: 0; }
     h2 { font-stretch: 112%; font-weight: 780; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
     h3 { font-stretch: 106%; font-weight: 720; letter-spacing: -0.01em; }
+    /* The finish stage shows walnut's own headline voice, so a finish that
+       changes it (Editorial's serif, Receipt's caps) can be seen there. */
+    .site-finish-stage:not([data-finish="cabinet"], [data-finish="poster"]) h3 {
+      font-family: var(--wal-display-face, var(--wal-font-display));
+      font-stretch: 100%;
+      font-weight: var(--wal-display-weight);
+      font-style: var(--wal-display-style, normal);
+      text-transform: var(--wal-display-case, none);
+      letter-spacing: calc(var(--wal-display-tracking) * 0.333em);
+      line-height: var(--wal-display-leading);
+    }
     p { text-wrap: pretty; }
     pre { margin: 0; white-space: pre; overflow-x: auto; font-size: var(--wal-text-xs); line-height: 1.6; }
     .site-h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.1; }
@@ -1446,6 +1457,9 @@
                     <button type="button" value="cabinet" aria-pressed="true">Cabinet</button>
                     <button type="button" value="poster" aria-pressed="false">Poster</button>
                     <button type="button" value="catalogue" aria-pressed="false">Catalogue</button>
+                    <button type="button" value="editorial" aria-pressed="false">Editorial</button>
+                    <button type="button" value="tactile" aria-pressed="false">Tactile</button>
+                    <button type="button" value="receipt" aria-pressed="false">Receipt</button>
                     <button type="button" value="soft" aria-pressed="false">Soft</button>
                   </div>
                 </div>
@@ -1474,7 +1488,7 @@
                 </div>
               </div>
               <div class="site-split is-even">
-                <p class="site-soft">A finish sets corner radius, border weight, shadow depth and label font. It works with any palette, in either mode. Catalogue and Soft ship with walnut. Cabinet and Poster are this site's own, written with the same tokens.</p>
+                <p class="site-soft">A finish sets corner radius, border weight, shadow depth and label font. It works with any palette, in either mode. Catalogue, Editorial, Tactile, Receipt and Soft ship with walnut. Cabinet and Poster are this site's own, written with the same tokens.</p>
                 <pre>&lt;html data-finish="catalogue"&gt;
 
 <span class="k">/* corners: round, squircle or bevel */</span>
