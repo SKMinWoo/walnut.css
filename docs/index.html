@@ -653,8 +653,8 @@
     .site-studio-dial { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
     .site-studio-dial input { inline-size: 100%; accent-color: var(--wal-accent); }
     .site-studio-dial output { font-family: var(--wal-font-mono); font-size: var(--wal-text-xs); text-align: end; color: var(--wal-text); font-variant-numeric: tabular-nums; }
-    .site-pick { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
-    .site-pick select { font: inherit; color: var(--wal-text); background: var(--wal-surface); border: var(--wal-hairline) solid var(--wal-line-input); border-radius: var(--wal-radius-sm); padding: .35rem .5rem; min-block-size: 2.25rem; }
+    .site-studio-pick { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
+    .site-studio-pick select { font: inherit; color: var(--wal-text); background: var(--wal-surface); border: var(--wal-hairline) solid var(--wal-line-input); border-radius: var(--wal-radius-sm); padding: .35rem .5rem; min-block-size: 2.25rem; }
     .site-link-btn { font: inherit; color: var(--wal-accent-ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
     .site-studio-out { display: grid; gap: 1rem; min-inline-size: 0; }
     /* The stage is a page of its own: walnut's base styles, not this site's, so
@@ -1552,10 +1552,10 @@
                   <label class="site-studio-dial"><span>Headline weight</span><input type="range" min="300" max="900" step="10" data-dial="--wal-display-weight"><output></output></label>
                   <label class="site-studio-dial"><span>Headline tracking</span><input type="range" min="-0.06" max="0.08" step="0.005" data-dial="--wal-display-tracking"><output></output></label>
                   <label class="site-studio-dial"><span>Headline leading</span><input type="range" min="0.9" max="1.4" step="0.01" data-dial="--wal-display-leading"><output></output></label>
-                  <label class="site-pick"><span>Headline face</span><select data-pick="--wal-display-face">
+                  <label class="site-studio-pick"><span>Headline face</span><select data-pick="--wal-display-face">
                     <option value="">Display</option><option value="var(--wal-font-serif)">Serif</option><option value="var(--wal-font-mono)">Mono</option><option value="var(--wal-font-body)">Body</option>
                   </select></label>
-                  <label class="site-pick"><span>Headline case</span><select data-pick="--wal-display-case">
+                  <label class="site-studio-pick"><span>Headline case</span><select data-pick="--wal-display-case">
                     <option value="none">As written</option><option value="uppercase">Capitals</option>
                   </select></label>
                 </fieldset>
@@ -1566,10 +1566,10 @@
                   <label class="site-studio-dial"><span>Edge</span><input type="range" min="1" max="3" step="0.5" data-dial="--wal-hairline" data-unit="px"><output></output></label>
                   <label class="site-studio-dial"><span>Press</span><input type="range" min="0" max="8" step="1" data-dial="--wal-press" data-unit="px"><output></output></label>
                   <label class="site-studio-dial"><span>Shadow</span><input type="range" min="0" max="1.5" step="0.05" data-dial="--wal-elevation"><output></output></label>
-                  <label class="site-pick"><span>Corners</span><select data-pick="--wal-corner-shape">
+                  <label class="site-studio-pick"><span>Corners</span><select data-pick="--wal-corner-shape">
                     <option value="">Round</option><option value="squircle">Squircle</option><option value="bevel">Bevel</option>
                   </select></label>
-                  <label class="site-pick"><span>Rules</span><select data-pick="--wal-rule-style">
+                  <label class="site-studio-pick"><span>Rules</span><select data-pick="--wal-rule-style">
                     <option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option>
                   </select></label>
                 </fieldset>
