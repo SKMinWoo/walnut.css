@@ -319,6 +319,8 @@
   --wal-radius-sm:    10px;
   --wal-radius-lg:    24px;
   --wal-btn-radius:   14px;
+  --wal-chip-radius:  999px;
+  --wal-badge-radius: 999px;
   --wal-corner-shape: squircle;
   --wal-hairline:     2px;
   --wal-line-boost:   1.15;

@@ -831,8 +831,11 @@
      body of --wal-type-base rem. At the stock 1 and 1.2 these land on the
      minor third walnut has always shipped (0.694rem … 3.583rem). 1.125 is a
      tight tool; 1.333 and up is a magazine, where the headlines do the work. */
-  --wal-text-xs:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), -2));
-  --wal-text-sm:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), -1));
+  /* Below the base the step is held to a minor third at most: a wide ratio
+     is for headlines, and a perfect fourth taken downwards would set the
+     smallest text at 9px. */
+  --wal-text-xs:   calc(1rem * var(--wal-type-base) * pow(min(var(--wal-type-ratio), 1.2), -2));
+  --wal-text-sm:   calc(1rem * var(--wal-type-base) * pow(min(var(--wal-type-ratio), 1.2), -1));
   --wal-text-base: calc(1rem * var(--wal-type-base));
   --wal-text-md:   calc(1rem * var(--wal-type-base) * var(--wal-type-ratio));
   --wal-text-lg:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 2));

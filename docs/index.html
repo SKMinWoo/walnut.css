@@ -135,6 +135,17 @@
     h1 { font-stretch: 116%; font-weight: 820; font-size: clamp(2.75rem, 6.2vw, 5.4rem); line-height: 0.95; letter-spacing: -0.03em; margin: 0; }
     h2 { font-stretch: 112%; font-weight: 780; font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: 1; letter-spacing: -0.02em; margin: 0; }
     h3 { font-stretch: 106%; font-weight: 720; letter-spacing: -0.01em; }
+    /* The finish stage shows walnut's own headline voice, so a finish that
+       changes it (Editorial's serif, Receipt's caps) can be seen there. */
+    .site-finish-stage:not([data-finish="cabinet"], [data-finish="poster"]) h3 {
+      font-family: var(--wal-display-face, var(--wal-font-display));
+      font-stretch: 100%;
+      font-weight: var(--wal-display-weight);
+      font-style: var(--wal-display-style, normal);
+      text-transform: var(--wal-display-case, none);
+      letter-spacing: calc(var(--wal-display-tracking) * 0.333em);
+      line-height: var(--wal-display-leading);
+    }
     p { text-wrap: pretty; }
     pre { margin: 0; white-space: pre; overflow-x: auto; font-size: var(--wal-text-xs); line-height: 1.6; }
     .site-h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.1; }
