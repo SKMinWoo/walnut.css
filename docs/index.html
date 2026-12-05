@@ -650,9 +650,9 @@
     .site-studio-controls { display: grid; gap: 1rem; position: sticky; inset-block-start: 5rem; }
     .site-studio-group { display: grid; gap: .55rem; margin: 0; padding: .9rem 1rem 1rem; border: var(--wal-border); border-radius: var(--wal-radius); }
     .site-studio-group legend { padding-inline: .35rem; font-family: var(--wal-font-label); font-size: var(--wal-text-xs); letter-spacing: var(--wal-tracking-label); text-transform: uppercase; color: var(--wal-text-muted); }
-    .site-dial { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
-    .site-dial input { inline-size: 100%; accent-color: var(--wal-accent); }
-    .site-dial output { font-family: var(--wal-font-mono); font-size: var(--wal-text-xs); text-align: end; color: var(--wal-text); font-variant-numeric: tabular-nums; }
+    .site-studio-dial { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 3.5rem; gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
+    .site-studio-dial input { inline-size: 100%; accent-color: var(--wal-accent); }
+    .site-studio-dial output { font-family: var(--wal-font-mono); font-size: var(--wal-text-xs); text-align: end; color: var(--wal-text); font-variant-numeric: tabular-nums; }
     .site-pick { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .6rem; align-items: center; font-size: var(--wal-text-sm); color: var(--wal-text-soft); }
     .site-pick select { font: inherit; color: var(--wal-text); background: var(--wal-surface); border: var(--wal-hairline) solid var(--wal-line-input); border-radius: var(--wal-radius-sm); padding: .35rem .5rem; min-block-size: 2.25rem; }
     .site-link-btn { font: inherit; color: var(--wal-accent-ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
@@ -1547,11 +1547,11 @@
                 </div>
                 <fieldset class="site-studio-group">
                   <legend>Type</legend>
-                  <label class="site-dial"><span>Base size</span><input type="range" min="0.875" max="1.25" step="0.0125" data-dial="--wal-type-base"><output></output></label>
-                  <label class="site-dial"><span>Scale ratio</span><input type="range" min="1.1" max="1.5" step="0.005" data-dial="--wal-type-ratio"><output></output></label>
-                  <label class="site-dial"><span>Headline weight</span><input type="range" min="300" max="900" step="10" data-dial="--wal-display-weight"><output></output></label>
-                  <label class="site-dial"><span>Headline tracking</span><input type="range" min="-0.06" max="0.08" step="0.005" data-dial="--wal-display-tracking"><output></output></label>
-                  <label class="site-dial"><span>Headline leading</span><input type="range" min="0.9" max="1.4" step="0.01" data-dial="--wal-display-leading"><output></output></label>
+                  <label class="site-studio-dial"><span>Base size</span><input type="range" min="0.875" max="1.25" step="0.0125" data-dial="--wal-type-base"><output></output></label>
+                  <label class="site-studio-dial"><span>Scale ratio</span><input type="range" min="1.1" max="1.5" step="0.005" data-dial="--wal-type-ratio"><output></output></label>
+                  <label class="site-studio-dial"><span>Headline weight</span><input type="range" min="300" max="900" step="10" data-dial="--wal-display-weight"><output></output></label>
+                  <label class="site-studio-dial"><span>Headline tracking</span><input type="range" min="-0.06" max="0.08" step="0.005" data-dial="--wal-display-tracking"><output></output></label>
+                  <label class="site-studio-dial"><span>Headline leading</span><input type="range" min="0.9" max="1.4" step="0.01" data-dial="--wal-display-leading"><output></output></label>
                   <label class="site-pick"><span>Headline face</span><select data-pick="--wal-display-face">
                     <option value="">Display</option><option value="var(--wal-font-serif)">Serif</option><option value="var(--wal-font-mono)">Mono</option><option value="var(--wal-font-body)">Body</option>
                   </select></label>
@@ -1561,11 +1561,11 @@
                 </fieldset>
                 <fieldset class="site-studio-group">
                   <legend>Shape</legend>
-                  <label class="site-dial"><span>Room</span><input type="range" min="0.7" max="1.4" step="0.01" data-dial="--wal-density"><output></output></label>
-                  <label class="site-dial"><span>Radius</span><input type="range" min="0" max="28" step="1" data-dial="--wal-radius" data-unit="px"><output></output></label>
-                  <label class="site-dial"><span>Edge</span><input type="range" min="1" max="3" step="0.5" data-dial="--wal-hairline" data-unit="px"><output></output></label>
-                  <label class="site-dial"><span>Press</span><input type="range" min="0" max="8" step="1" data-dial="--wal-press" data-unit="px"><output></output></label>
-                  <label class="site-dial"><span>Shadow</span><input type="range" min="0" max="1.5" step="0.05" data-dial="--wal-elevation"><output></output></label>
+                  <label class="site-studio-dial"><span>Room</span><input type="range" min="0.7" max="1.4" step="0.01" data-dial="--wal-density"><output></output></label>
+                  <label class="site-studio-dial"><span>Radius</span><input type="range" min="0" max="28" step="1" data-dial="--wal-radius" data-unit="px"><output></output></label>
+                  <label class="site-studio-dial"><span>Edge</span><input type="range" min="1" max="3" step="0.5" data-dial="--wal-hairline" data-unit="px"><output></output></label>
+                  <label class="site-studio-dial"><span>Press</span><input type="range" min="0" max="8" step="1" data-dial="--wal-press" data-unit="px"><output></output></label>
+                  <label class="site-studio-dial"><span>Shadow</span><input type="range" min="0" max="1.5" step="0.05" data-dial="--wal-elevation"><output></output></label>
                   <label class="site-pick"><span>Corners</span><select data-pick="--wal-corner-shape">
                     <option value="">Round</option><option value="squircle">Squircle</option><option value="bevel">Bevel</option>
                   </select></label>
@@ -1575,8 +1575,8 @@
                 </fieldset>
                 <fieldset class="site-studio-group">
                   <legend>Colour</legend>
-                  <label class="site-dial"><span>Glow</span><input type="range" min="0" max="1" step="0.05" data-dial="--wal-wash"><output></output></label>
-                  <label class="site-dial"><span>Restraint</span><input type="range" min="0" max="1" step="0.05" data-dial="--wal-restraint" data-palette><output></output></label>
+                  <label class="site-studio-dial"><span>Glow</span><input type="range" min="0" max="1" step="0.05" data-dial="--wal-wash"><output></output></label>
+                  <label class="site-studio-dial"><span>Restraint</span><input type="range" min="0" max="1" step="0.05" data-dial="--wal-restraint" data-palette><output></output></label>
                   <p class="site-muted">The palette is the page's. Change it with <button class="site-link-btn" type="button" commandfor="palette-panel" command="show-modal">Edit palette</button>.</p>
                 </fieldset>
               </form>
