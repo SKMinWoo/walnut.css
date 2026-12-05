@@ -167,6 +167,9 @@ A finish answers a different question from a palette: not *what colour is this* 
 |--------|-----------|------|
 | Catalogue | `data-finish="catalogue"` | Small cut corners ([bevelled](#corners)), visible rules, tabular figures, typewriter labels, paper with a tooth, no glow. |
 | Soft | `data-finish="soft"` (default) | Pills, rounded cards, warm wash, lifted shadows, smooth stock. |
+| Editorial | `data-finish="editorial"` | A magazine: serif headlines set large and light on a perfect fourth, generous room, square corners, cards as columns under a rule. |
+| Tactile | `data-finish="tactile"` | A toy: squircles, two-pixel edges, heavy headlines, and buttons and cards that stand on a ledge of their own colour and sink into it when pressed. |
+| Receipt | `data-finish="receipt"` | Thermal print: uppercase mono headlines, dashed perforation rules, square corners, a tight ratio and a closed-up room, tabular figures. |
 
 ```css
 [data-finish="catalogue"] {
@@ -184,7 +187,9 @@ The tooth is a fine fibre-and-mottle texture that every card, plate and metric m
 
 Pair it with `.wal-press` for the full mid-century catalogue.
 
-The two axes never write the same token: a palette sets only its colour script, and shadow depth, wash, radius and label voice belong to the finish. That is what lets every finish work on every palette, including a palette scoped to one section of a page with a different finish.
+Finishes nest. Naming a finish on any element first returns everything a finish owns to stock, so a tactile card inside an editorial page is tactile, not tactile with editorial's serif.
+
+The two axes never write the same token: a palette sets only its colour script, and shadow depth, wash, radius, type and label voice belong to the finish. The build refuses a palette that declares a token a finish sets. That is what lets every finish work on every palette, including a palette scoped to one section of a page with a different finish.
 
 ---
 
@@ -205,6 +210,28 @@ You will rarely need these, but the ramp is open. All are optional and all have 
 | `--wal-wash` | Scales the tinted light on `<body>`. `0` removes it. |
 | `--wal-radius` · `--wal-btn-radius` · `--wal-chip-radius` · `--wal-badge-radius` | Geometry, per component family. |
 
+### Voice dials
+
+A finish is made of these, and you can turn them yourself on any element. They are registered, so `.wal-retune` travels between values rather than cutting.
+
+| Dial | Stock | Does |
+|------|-------|------|
+| `--wal-type-base` | `1` | The body size, in rem. The whole type scale follows. |
+| `--wal-type-ratio` | `1.2` | The step between sizes. `1.2` is a minor third (walnut as it was), `1.333` a perfect fourth, `1.15` tight. |
+| `--wal-density` | `1` | Multiplies the spacing scale and the padding inside buttons, chips, inputs, badges, selects and menus. |
+| `--wal-display-face` | unset | The headline face, when it should differ from `--wal-font-display`. |
+| `--wal-display-weight` · `-tracking` · `-leading` | `700` · `-0.03` · `1.1` | The headline voice. Tracking is in em and scales down from h1 to h3. |
+| `--wal-display-case` · `--wal-display-style` | `none` · `normal` | Uppercase or italic headlines. |
+| `--wal-rule-style` | `solid` | `dashed` or `dotted` rules, through `--wal-border` and table rows. |
+| `--wal-press` | `0px` | The ledge pressables stand on. Above zero, buttons sit on a darker edge of their own colour and sink into it on press. |
+| `--wal-restraint` | `0` | A palette dial: pulls bloom, gold, olive and cool towards the ground's chroma, so the accent is the only colour that speaks. `1` is fully quiet. |
+
+`.wal-pressable` gives any element the ledge, sinking on `:active`, `[aria-pressed="true"]` or `.is-pressed`. `.wal-dropcap` sets a drop cap in the display face.
+
+### Signals
+
+Good, bad, warn and info are colour that means something, so they sit off the script: rotating the cues never turns "wrong" green. Each comes in the four forms of a cue (`--wal-good`, `--wal-good-ink`, `--wal-good-soft`, `--wal-good-fg`) with `.wal-badge-good`, `.wal-fill-good`, `.wal-bg-good-soft` and `.wal-color-good` to match. Every ink clears 4.5:1 on every shipped ground and surface in both modes and on its own wash, and every fill sits inside sRGB (`test/signals.test.mjs`). Move `--wal-<signal>-hue` and `--wal-<signal>-chroma` to make them yours.
+
 To scope a whole script to a subtree, add `.wal-palette`:
 
 ```html
@@ -213,7 +240,7 @@ To scope a whole script to a subtree, add `.wal-palette`:
 </section>
 ```
 
-That includes bloom and cool: inside a `.wal-palette` they follow the accent in effect there, even under a palette that stated its own. Set them on the same element to pin them. A `data-finish` on a subtree re-derives only what a finish owns — rules and shadows — never a colour.
+That includes bloom and cool: inside a `.wal-palette` they follow the accent in effect there, even under a palette that stated its own. Set them on the same element to pin them. A `data-finish` on a subtree re-derives only what a finish owns (rules, shadows, spacing and type), never a colour.
 
 ### Theming by vibe
 

@@ -148,8 +148,23 @@ const themeCss = Object.fromEntries(
  * @throws naming each palette and the finish-owned token(s) it declares
  */
 function assertPalettesLeaveFinishTokens(finishCss, palettes) {
-  // TODO(you): decide what a finish owns, find any palette that declares it,
-  // and throw. Returning without a check keeps the build passing meanwhile.
+  // What a finish owns is whatever 07-finish.css declares: the reset at its
+  // top names every finish-owned token, so a token added there is guarded
+  // without touching this list. Comments are stripped first on both sides,
+  // because the palettes explain in prose which tokens they leave alone.
+  const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const declared = (css) => new Set([...strip(css).matchAll(/(--wal-[\w-]+)\s*:/g)].map((m) => m[1]));
+  const owned = declared(finishCss);
+  if (owned.size === 0) throw new Error("src/layers/07-finish.css declares no tokens; the finish guard has nothing to check against.");
+  const trespass = Object.entries(palettes)
+    .map(([name, css]) => [name, [...declared(css)].filter((t) => owned.has(t))])
+    .filter(([, tokens]) => tokens.length);
+  if (trespass.length) {
+    throw new Error(
+      "A palette declares tokens the finish axis owns, so it would override every finish it is paired with:\n" +
+      trespass.map(([name, tokens]) => `  themes/${name}.css: ${tokens.join(", ")}`).join("\n") +
+      "\nMove the value into a finish in src/layers/07-finish.css, or drop it.");
+  }
 }
 
 /**

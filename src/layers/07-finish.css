@@ -53,6 +53,49 @@
 ═══════════════════════════════════════════════════ */
 
 
+/* ═══ EVERY FINISH STARTS FROM STOCK ═══
+   A finish states only what it changes, so this rule first returns every
+   finish-owned token to stock on any element that names a finish. That is
+   what lets finishes nest: a tactile card inside an editorial page does not
+   inherit editorial's serif or its ratio, because naming tactile began from
+   stock. It cannot `unset` them: these tokens inherit, so unset means
+   inherit, which is the finish being opted out of. `initial` on a registered
+   token is its registered stock value (01-tokens.css); on an unregistered one
+   it is "no value", and every reader falls back to its default. The tokens
+   that are neither are stated.
+
+   build.js checks that no palette declares any token named here or below:
+   a finish owns geometry and voice, never a colour, and a palette never
+   owns geometry or voice. */
+[data-finish] {
+  --wal-radius:       initial;
+  --wal-radius-sm:    initial;
+  --wal-radius-lg:    initial;
+  --wal-btn-radius:   initial;
+  --wal-chip-radius:  initial;
+  --wal-badge-radius: initial;
+  --wal-corner-shape: initial;
+  --wal-elevation:    initial;
+  --wal-wash:         initial;
+  --wal-hairline:     initial;
+  --wal-line-boost:   initial;
+  --wal-tooth:        initial;
+  --wal-rule-style:   solid;
+  --wal-tracking-label: 0.1em;
+  --wal-font-label:   var(--wal-font-mono);
+  --wal-type-base:    initial;
+  --wal-type-ratio:   initial;
+  --wal-density:      initial;
+  --wal-press:        initial;
+  --wal-display-face: initial;
+  --wal-display-weight:   initial;
+  --wal-display-tracking: initial;
+  --wal-display-leading:  initial;
+  --wal-display-case:  none;
+  --wal-display-style: normal;
+}
+
+
 /* ═══ CATALOGUE ═══
    A 1960s parts catalogue: square corners, visible rules, tabular figures,
    type set in the label voice, no glow and almost no shadow. Everything is
@@ -103,6 +146,10 @@
      that lists [data-finish], so it re-derives on this element. */
   --wal-line-boost: 1.7;
 
+  /* Headings lose a weight step: a catalogue's hierarchy comes from rules
+     and numbering, not from typographic shouting. */
+  --wal-display-weight: 600;
+
   /* ── Stock ──
      Printed matter has a tooth. Fine fibres over a soft mottle, as grey that
      every paper multiplies into its own colour (04-components.css, 32. Stock),
@@ -112,14 +159,7 @@
   --wal-tooth: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='t' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='3' stitchTiles='stitch' result='f'/><feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='2' seed='8' stitchTiles='stitch' result='m'/><feComposite in='f' in2='m' operator='arithmetic' k1='0' k2='0.7' k3='0.3' k4='0'/><feColorMatrix values='-0.14 0 0 0 1.07 -0.14 0 0 0 1.07 -0.14 0 0 0 1.07 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23t)'/></svg>");
 
   /* ─── Headings ───
-     Tighter and quieter. A catalogue's hierarchy comes from rules and
-     numbering, not from typographic shouting, so headings lose a weight step
-     and gain balanced wrapping. */
-  h1, h2, h3, h4 {
-    font-weight: 600;
-    text-wrap: balance;
-  }
-
+     An h2 sets a little tighter than the display tracking gives it. */
   h2 { letter-spacing: -0.015em; }
 
   /* Tabular figures everywhere numbers are read in a column. */
@@ -199,26 +239,169 @@
 
 
 /* ═══ SOFT ═══
-   The stock finish, named so it can be asked for explicitly — useful when a
-   subtree should opt out of an inherited catalogue finish. It cannot simply
-   `unset` them: these tokens inherit, so unset means inherit, which is the
-   catalogue it is opting out of. `initial` is the next best thing. On a
-   registered token it is the registered stock value (01-tokens.css), so the
-   numbers are not restated here; on the unregistered per-component radii it
-   is "no value", and each component falls back to its pill. The two tokens
-   that are neither are stated. */
+   The stock finish, named so it can be asked for explicitly: useful when a
+   subtree should opt out of an inherited finish. Everything it does is in
+   EVERY FINISH STARTS FROM STOCK, at the top of this file. */
 [data-finish="soft"] {
-  --wal-radius:       initial;
-  --wal-radius-sm:    initial;
-  --wal-radius-lg:    initial;
-  --wal-btn-radius:   initial;
-  --wal-chip-radius:  initial;
-  --wal-badge-radius: initial;
-  --wal-corner-shape: initial;
-  --wal-elevation:    initial;
-  --wal-wash:         initial;
-  --wal-line-boost:   initial;
-  --wal-tooth:        initial;
   --wal-tracking-label: 0.1em;
-  --wal-font-label:   var(--wal-font-mono);
+}
+
+
+/* ═══ EDITORIAL ═══
+   A magazine. The hierarchy is typographic: a serif headline set large and
+   light over a wide ratio, generous room, square corners, rules instead of
+   boxes. Nothing floats and nothing glows; a card is a column under a rule.
+
+       <html class="wal-bone" data-finish="editorial"> */
+[data-finish="editorial"] {
+  --wal-radius:       0px;
+  --wal-radius-sm:    0px;
+  --wal-radius-lg:    0px;
+  --wal-btn-radius:   1px;
+  --wal-chip-radius:  1px;
+  --wal-badge-radius: 1px;
+  --wal-elevation:    0;
+  --wal-wash:         0;
+  --wal-line-boost:   1.25;
+
+  /* A perfect fourth: an h1 sits three steps above an h3 rather than two,
+     so a headline can carry a page by size alone. The room opens with it. */
+  --wal-type-ratio:   1.333;
+  --wal-density:      1.15;
+
+  /* Book weight, tight leading, a little negative tracking: the colour of a
+     serif headline, not of a bold sans one. */
+  --wal-display-face:     var(--wal-font-serif);
+  --wal-display-weight:   500;
+  --wal-display-tracking: -0.02;
+  --wal-display-leading:  1.04;
+
+  /* Labels in the body face, set wide: a magazine's section names, not a
+     catalogue's typewriter. */
+  --wal-font-label:     var(--wal-font-body);
+  --wal-tracking-label: 0.16em;
+}
+
+/* A card is a column under a rule: no stock, no box, no lift. The rule is in
+   the text colour, the way a magazine prints its column rules in the ink. */
+[data-finish="editorial"] .wal-card {
+  background: transparent;
+  border-width: 0;
+  border-block-start: var(--wal-hairline) var(--wal-rule-style, solid) var(--wal-text);
+  border-radius: 0;
+  padding-inline: 0;
+
+  &:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+[data-finish="editorial"] .wal-nav {
+  background: var(--wal-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: var(--wal-hairline) solid var(--wal-text);
+}
+
+[data-finish="editorial"] .wal-hero .wal-hero-glow { display: none; }
+
+
+/* ═══ TACTILE ═══
+   A toy, or a good game's menu: squircle shapes, chunky edges, heavy
+   headlines, and everything you press standing on a ledge of its own colour
+   that it sinks into when pressed. The ledge is the one loud idea; the wash
+   and the shadows stay modest so that it can be.
+
+       <html class="wal-cafe" data-finish="tactile"> */
+[data-finish="tactile"] {
+  --wal-radius:       18px;
+  --wal-radius-sm:    10px;
+  --wal-radius-lg:    24px;
+  --wal-btn-radius:   14px;
+  --wal-corner-shape: squircle;
+  --wal-hairline:     2px;
+  --wal-line-boost:   1.15;
+  --wal-elevation:    0.5;
+  --wal-wash:         0.35;
+
+  /* The ledge: deep enough to read as a thing you press, shallow enough that
+     a row of buttons still lines up with the text beside it. */
+  --wal-press: 4px;
+
+  --wal-type-ratio:       1.25;
+  --wal-display-weight:   800;
+  --wal-display-tracking: -0.025;
+  --wal-display-leading:  1.05;
+
+  /* Labels in the display face, barely tracked: chunky, not catalogued. */
+  --wal-font-label:     var(--wal-font-display);
+  --wal-tracking-label: 0.04em;
+}
+
+/* A button does not lift on hover: it already stands on its ledge, and the
+   press is the motion. A card stands on one too. */
+[data-finish="tactile"] .wal-btn:hover { transform: none; }
+
+[data-finish="tactile"] .wal-card {
+  box-shadow: 0 var(--wal-press) 0 var(--wal-lip);
+
+  &:hover {
+    transform: none;
+    box-shadow: 0 var(--wal-press) 0 var(--wal-lip);
+  }
+}
+
+
+/* ═══ RECEIPT ═══
+   Thermal print. Headlines in the mono, uppercase and set close; the rules
+   are perforations; corners are square and almost nothing casts. Dense,
+   because a receipt is paid for by the inch.
+
+       <html class="wal-press" data-finish="receipt"> */
+[data-finish="receipt"] {
+  --wal-radius:       0px;
+  --wal-radius-sm:    0px;
+  --wal-radius-lg:    0px;
+  --wal-btn-radius:   0px;
+  --wal-chip-radius:  0px;
+  --wal-badge-radius: 0px;
+  --wal-elevation:    0.15;
+  --wal-wash:         0;
+  --wal-line-boost:   1.5;
+  --wal-rule-style:   dashed;
+
+  /* A tight ratio and a closed-up room: a receipt's hierarchy is a size or
+     two, and capitals. */
+  --wal-type-ratio: 1.15;
+  --wal-density:    0.85;
+
+  --wal-display-face:     var(--wal-font-mono);
+  --wal-display-weight:   700;
+  --wal-display-tracking: 0.02;
+  --wal-display-leading:  1.08;
+  --wal-display-case:     uppercase;
+
+  --wal-font-label:     var(--wal-font-mono);
+  --wal-tracking-label: 0.08em;
+
+  /* Every figure lines up, as a till prints it. */
+  .wal-metric-value,
+  .wal-stat-value,
+  .wal-plate dd,
+  .wal-table td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+[data-finish="receipt"] .wal-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-finish="receipt"] .wal-table tbody tr:nth-child(even) { background: none; }
+
+[data-finish="receipt"] .wal-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }

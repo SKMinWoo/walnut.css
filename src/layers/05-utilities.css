@@ -219,6 +219,52 @@
 /* Any colour as a fill, with .wal-tint naming it (04-components.css, 38. Tint). */
 .wal-fill-tint { background-color: var(--wal-tint-fill); color: var(--wal-tint-fg); }
 
+/* Signals as fills and washes. A fill also names the ledge a pressable
+   stands on, so a .wal-btn.wal-fill-good sits on a darker green. */
+.wal-fill-good { background-color: var(--wal-good); color: var(--wal-good-fg); --wal-btn-lip: color-mix(in oklch, var(--wal-good) 68%, black); }
+.wal-fill-bad  { background-color: var(--wal-bad);  color: var(--wal-bad-fg);  --wal-btn-lip: color-mix(in oklch, var(--wal-bad) 68%, black); }
+.wal-fill-warn { background-color: var(--wal-warn); color: var(--wal-warn-fg); --wal-btn-lip: color-mix(in oklch, var(--wal-warn) 68%, black); }
+.wal-fill-info { background-color: var(--wal-info); color: var(--wal-info-fg); --wal-btn-lip: color-mix(in oklch, var(--wal-info) 68%, black); }
+.wal-bg-good-soft { background-color: var(--wal-good-soft); }
+.wal-bg-bad-soft  { background-color: var(--wal-bad-soft); }
+.wal-bg-warn-soft { background-color: var(--wal-warn-soft); }
+.wal-bg-info-soft { background-color: var(--wal-info-soft); }
+.wal-color-good { color: var(--wal-good-ink); }
+.wal-color-bad  { color: var(--wal-bad-ink); }
+.wal-color-warn { color: var(--wal-warn-ink); }
+.wal-color-info { color: var(--wal-info-ink); }
+
+/* ── Pressable ──
+   Anything you press, given the button's ledge: an answer card, a tile, a
+   key. It stands on a --wal-press-deep ledge in --wal-btn-lip (the line,
+   unless a fill names its own) and sinks into it while pressed. Under a
+   finish with no press it is an ordinary element. */
+.wal-pressable {
+  box-shadow: 0 var(--wal-press) 0 var(--wal-btn-lip, var(--wal-lip));
+  transition: transform var(--wal-duration) var(--wal-ease), box-shadow var(--wal-duration) var(--wal-ease);
+
+  &:active, &[aria-pressed="true"], &.is-pressed {
+    transform: translateY(var(--wal-press));
+    box-shadow: 0 0 0 var(--wal-btn-lip, var(--wal-lip));
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* ── Drop cap ──
+   The first letter of a paragraph, set three lines deep in the display face
+   and the accent's ink. Editorial's, but any page may have one. */
+.wal-dropcap::first-letter {
+  float: inline-start;
+  font-family: var(--wal-font-display);
+  font-weight: var(--wal-display-weight);
+  font-style: var(--wal-display-style, normal);
+  font-size: calc(var(--wal-text-base) * 3 * 1.65);
+  line-height: 0.82;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--wal-accent-ink);
+}
+
 /* ── Display & Visibility ────────────────────────────────────────────── */
 
 .wal-hidden { display: none; }

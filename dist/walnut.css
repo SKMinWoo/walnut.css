@@ -266,6 +266,63 @@ table {
 @property --wal-hairline   { syntax: "<length>";     inherits: true; initial-value: 1px; }
 @property --wal-line-boost { syntax: "<number>";     inherits: true; initial-value: 1; }
 
+/* ── Voice: the type, the room and the press ──
+   The finish's other dials. Registered for the same reason the rods are: a
+   finish switch, a .wal-retune or a slider bound to one travels between
+   values instead of cutting, and the type scale and spacing re-derive on
+   every frame (see WHAT A FINISH SCALES, below).
+
+     --wal-type-base         the body size, in rem (1 = 16px at the browser's default)
+     --wal-type-ratio        each step of the type scale over the last (1.2 is a minor third)
+     --wal-density           scales every space and every control's padding
+     --wal-display-weight    the headings' weight
+     --wal-display-tracking  h1's letter-spacing in em; h2 and h3 take 2/3 and 1/3 of it
+     --wal-display-leading   the headings' line-height
+     --wal-press             how deep a pressable's lip is; 0 is no lip */
+@property --wal-type-base        { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --wal-type-ratio       { syntax: "<number>"; inherits: true; initial-value: 1.2; }
+@property --wal-density          { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --wal-display-weight   { syntax: "<number>"; inherits: true; initial-value: 700; }
+@property --wal-display-tracking { syntax: "<number>"; inherits: true; initial-value: -0.03; }
+@property --wal-display-leading  { syntax: "<number>"; inherits: true; initial-value: 1.1; }
+@property --wal-press            { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+/* ── Restraint ──
+   A colour, so the palette's: 0 lets every cue speak at its own chroma; 1
+   brings bloom, gold, olive and cool down to the ground's own greyness, and
+   the accent is the one colour left on the page. */
+@property --wal-restraint { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* ── Signals ──
+   Good, bad, warn and info: colour that MEANS something. They sit off the
+   script, like a traffic light on a painted street, so rotating the cues
+   never turns "wrong" green. Each has a hue and a chroma you may move, and a
+   fill stop per mode; the ink stops are shared. An ink is darker (lighter in
+   dark mode) than its fill, where sRGB holds less chroma, so each ink has a
+   ceiling of its own: the most its hue can hold at both ink stops. */
+@property --wal-good-hue    { syntax: "<number>"; inherits: true; initial-value: 150; }
+@property --wal-good-chroma { syntax: "<number>"; inherits: true; initial-value: 0.13; }
+@property --wal-bad-hue     { syntax: "<number>"; inherits: true; initial-value: 27; }
+@property --wal-bad-chroma  { syntax: "<number>"; inherits: true; initial-value: 0.19; }
+@property --wal-warn-hue    { syntax: "<number>"; inherits: true; initial-value: 72; }
+@property --wal-warn-chroma { syntax: "<number>"; inherits: true; initial-value: 0.15; }
+@property --wal-info-hue    { syntax: "<number>"; inherits: true; initial-value: 250; }
+@property --wal-info-chroma { syntax: "<number>"; inherits: true; initial-value: 0.13; }
+@property --wal-good-ink-chroma { syntax: "<number>"; inherits: true; initial-value: 0.11; }
+@property --wal-bad-ink-chroma  { syntax: "<number>"; inherits: true; initial-value: 0.11; }
+@property --wal-warn-ink-chroma { syntax: "<number>"; inherits: true; initial-value: 0.09; }
+@property --wal-info-ink-chroma { syntax: "<number>"; inherits: true; initial-value: 0.1; }
+@property --wal-l-good-light { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --wal-l-good-dark  { syntax: "<percentage>"; inherits: true; initial-value: 72%; }
+@property --wal-l-bad-light  { syntax: "<percentage>"; inherits: true; initial-value: 53%; }
+@property --wal-l-bad-dark   { syntax: "<percentage>"; inherits: true; initial-value: 70%; }
+@property --wal-l-warn-light { syntax: "<percentage>"; inherits: true; initial-value: 78%; }
+@property --wal-l-warn-dark  { syntax: "<percentage>"; inherits: true; initial-value: 80%; }
+@property --wal-l-info-light { syntax: "<percentage>"; inherits: true; initial-value: 52%; }
+@property --wal-l-info-dark  { syntax: "<percentage>"; inherits: true; initial-value: 72%; }
+@property --wal-l-signal-ink-light { syntax: "<percentage>"; inherits: true; initial-value: 42%; }
+@property --wal-l-signal-ink-dark  { syntax: "<percentage>"; inherits: true; initial-value: 80%; }
+
 
 /* ═══ THE DEFAULT SCRIPT ═══
    Terracotta, apricot, goldenrod, botanical and adriatic on a warm amber
@@ -351,14 +408,22 @@ table {
   --wal-elevation:    1;
   --wal-wash:         1;
 
-  /* ── Spacing scale ── */
-  --wal-space-xs:     0.25rem;
-  --wal-space-sm:     0.5rem;
-  --wal-space-md:     1rem;
-  --wal-space-lg:     1.5rem;
-  --wal-space-xl:     2.5rem;
-  --wal-space-2xl:    4rem;
-  --wal-space-3xl:    6rem;
+  /* ── Spacing scale ──
+     Derived with the finish's geometry (WHAT A FINISH SCALES, below), since
+     --wal-density scales it. */
+
+  /* ── Rules ──
+     The line a rule is drawn with: solid, dashed, dotted or double. Every
+     border that reads --wal-border follows it; a receipt's perforation is
+     one word. */
+  --wal-rule-style: solid;
+
+  /* ── The display voice ──
+     Weight, tracking and leading are registered dials (above). These two are
+     keywords: --wal-display-case is a text-transform (none, uppercase), and
+     --wal-display-style a font-style (normal, italic). */
+  --wal-display-case:  none;
+  --wal-display-style: normal;
 
   /* ── Motion ── */
   --wal-ease:          cubic-bezier(0.16, 1, 0.3, 1);
@@ -492,6 +557,17 @@ table {
   --wal-bloom-hue: calc(var(--wal-accent-hue) + 27);
   --wal-cool-hue:  calc(var(--wal-accent-hue) + 209);
 
+  /* ── Restraint ──
+     The chroma each supporting cue is actually painted at: its own chroma,
+     drawn toward the ground's as --wal-restraint rises. The accent is never
+     restrained; it is the voice restraint leaves standing. Unregistered on
+     purpose, so it is substituted here and every form below (fill, ink,
+     wash, fg) is muted together. */
+  --wal-bloom-c: calc(var(--wal-bloom-chroma) * (1 - var(--wal-restraint)) + var(--wal-chroma) * var(--wal-restraint));
+  --wal-gold-c:  calc(var(--wal-gold-chroma)  * (1 - var(--wal-restraint)) + var(--wal-chroma) * var(--wal-restraint));
+  --wal-olive-c: calc(var(--wal-olive-chroma) * (1 - var(--wal-restraint)) + var(--wal-chroma) * var(--wal-restraint));
+  --wal-cool-c:  calc(var(--wal-cool-chroma)  * (1 - var(--wal-restraint)) + var(--wal-chroma) * var(--wal-restraint));
+
   /* ── Ground: surfaces ── */
   --wal-bg: light-dark(
     oklch(var(--wal-l-bg-light) calc(var(--wal-chroma) * var(--wal-cx-ground-light)) var(--wal-hue)),
@@ -590,42 +666,44 @@ table {
     oklch(calc(var(--wal-l-accent-light) + var(--wal-ink-shift-light)) var(--wal-accent-chroma) var(--wal-accent-hue)),
     oklch(calc(var(--wal-l-accent-dark)  + var(--wal-ink-shift-dark))  var(--wal-accent-chroma) var(--wal-accent-hue)));
   --wal-accent-soft: color-mix(in oklch, var(--wal-accent) 12%, transparent);
+  /* The ledge a pressed accent stands on (04-components.css, Buttons). */
+  --wal-accent-lip: color-mix(in oklch, var(--wal-accent) 68%, black);
 
   /* Cue 2 — bloom. The warm mid: gradients, washes, the second voice. */
   --wal-bloom: light-dark(
-    oklch(var(--wal-l-bloom-light) var(--wal-bloom-chroma) var(--wal-bloom-hue)),
-    oklch(var(--wal-l-bloom-dark)  var(--wal-bloom-chroma) var(--wal-bloom-hue)));
+    oklch(var(--wal-l-bloom-light) var(--wal-bloom-c) var(--wal-bloom-hue)),
+    oklch(var(--wal-l-bloom-dark)  var(--wal-bloom-c) var(--wal-bloom-hue)));
   --wal-bloom-ink: light-dark(
-    oklch(calc(var(--wal-l-bloom-light) + var(--wal-ink-shift-light)) var(--wal-bloom-chroma) var(--wal-bloom-hue)),
-    oklch(calc(var(--wal-l-bloom-dark)  + var(--wal-ink-shift-dark))  var(--wal-bloom-chroma) var(--wal-bloom-hue)));
+    oklch(calc(var(--wal-l-bloom-light) + var(--wal-ink-shift-light)) var(--wal-bloom-c) var(--wal-bloom-hue)),
+    oklch(calc(var(--wal-l-bloom-dark)  + var(--wal-ink-shift-dark))  var(--wal-bloom-c) var(--wal-bloom-hue)));
   --wal-bloom-soft: color-mix(in oklch, var(--wal-bloom) 12%, transparent);
 
   /* Cue 3 — gold. The metal: rules, markers, ornament. */
   --wal-gold: light-dark(
-    oklch(var(--wal-l-gold-light) var(--wal-gold-chroma) var(--wal-gold-hue)),
-    oklch(var(--wal-l-gold-dark)  var(--wal-gold-chroma) var(--wal-gold-hue)));
+    oklch(var(--wal-l-gold-light) var(--wal-gold-c) var(--wal-gold-hue)),
+    oklch(var(--wal-l-gold-dark)  var(--wal-gold-c) var(--wal-gold-hue)));
   --wal-gold-ink: light-dark(
-    oklch(calc(var(--wal-l-gold-light) + var(--wal-ink-shift-light)) var(--wal-gold-chroma) var(--wal-gold-hue)),
-    oklch(calc(var(--wal-l-gold-dark)  + var(--wal-ink-shift-dark))  var(--wal-gold-chroma) var(--wal-gold-hue)));
+    oklch(calc(var(--wal-l-gold-light) + var(--wal-ink-shift-light)) var(--wal-gold-c) var(--wal-gold-hue)),
+    oklch(calc(var(--wal-l-gold-dark)  + var(--wal-ink-shift-dark))  var(--wal-gold-c) var(--wal-gold-hue)));
   --wal-gold-soft: color-mix(in oklch, var(--wal-gold) 15%, transparent);
 
   /* Cue 4 — olive. The botanical: the calm, receding cue. */
   --wal-olive: light-dark(
-    oklch(var(--wal-l-olive-light) var(--wal-olive-chroma) var(--wal-olive-hue)),
-    oklch(var(--wal-l-olive-dark)  var(--wal-olive-chroma) var(--wal-olive-hue)));
+    oklch(var(--wal-l-olive-light) var(--wal-olive-c) var(--wal-olive-hue)),
+    oklch(var(--wal-l-olive-dark)  var(--wal-olive-c) var(--wal-olive-hue)));
   --wal-olive-ink: light-dark(
-    oklch(calc(var(--wal-l-olive-light) + var(--wal-ink-shift-light)) var(--wal-olive-chroma) var(--wal-olive-hue)),
-    oklch(calc(var(--wal-l-olive-dark)  + var(--wal-ink-shift-dark))  var(--wal-olive-chroma) var(--wal-olive-hue)));
+    oklch(calc(var(--wal-l-olive-light) + var(--wal-ink-shift-light)) var(--wal-olive-c) var(--wal-olive-hue)),
+    oklch(calc(var(--wal-l-olive-dark)  + var(--wal-ink-shift-dark))  var(--wal-olive-c) var(--wal-olive-hue)));
   --wal-olive-soft: color-mix(in oklch, var(--wal-olive) 12%, transparent);
 
   /* Cue 5 — cool. The split complement: the only cue that argues with the others,
      which is exactly why a catalogue needs one. */
   --wal-cool: light-dark(
-    oklch(var(--wal-l-cool-light) var(--wal-cool-chroma) var(--wal-cool-hue)),
-    oklch(var(--wal-l-cool-dark)  var(--wal-cool-chroma) var(--wal-cool-hue)));
+    oklch(var(--wal-l-cool-light) var(--wal-cool-c) var(--wal-cool-hue)),
+    oklch(var(--wal-l-cool-dark)  var(--wal-cool-c) var(--wal-cool-hue)));
   --wal-cool-ink: light-dark(
-    oklch(calc(var(--wal-l-cool-light) + var(--wal-ink-shift-light)) var(--wal-cool-chroma) var(--wal-cool-hue)),
-    oklch(calc(var(--wal-l-cool-dark)  + var(--wal-ink-shift-dark))  var(--wal-cool-chroma) var(--wal-cool-hue)));
+    oklch(calc(var(--wal-l-cool-light) + var(--wal-ink-shift-light)) var(--wal-cool-c) var(--wal-cool-hue)),
+    oklch(calc(var(--wal-l-cool-dark)  + var(--wal-ink-shift-dark))  var(--wal-cool-c) var(--wal-cool-hue)));
   --wal-cool-soft: color-mix(in oklch, var(--wal-cool) 12%, transparent);
 
   /* Numbered aliases. The named cues are what you write; the numbers are what
@@ -647,6 +725,52 @@ table {
   --wal-danger:  light-dark(oklch(calc(var(--wal-l-accent-light) + var(--wal-ink-shift-light)) 0.18 25),
                             oklch(calc(var(--wal-l-accent-dark)  + var(--wal-ink-shift-dark))  0.20 25));
 
+  /* ── Signals ──
+     Colour that means something: right and wrong, careful, and for your
+     information. Four forms each, like a cue:
+
+       --wal-good          the fill: a mark, a bar, a badge you can't miss
+       --wal-good-ink      the signal as text on the page
+       --wal-good-soft     a 14% wash, under text in the -ink form
+       --wal-good-fg       text ON the fill, computed below
+
+     The stops are measured, not picked: every -ink clears 4.5:1 on every
+     ground and surface in the shipped palettes, in both modes, on its own
+     wash too, and so does every -fg on its fill (test/signals.test.mjs).
+     Warn is a light fill in both modes, because amber has no dark shade that
+     still reads as amber; its fg is near-black. */
+  --wal-good: light-dark(
+    oklch(var(--wal-l-good-light) var(--wal-good-chroma) var(--wal-good-hue)),
+    oklch(var(--wal-l-good-dark)  var(--wal-good-chroma) var(--wal-good-hue)));
+  --wal-good-ink: light-dark(
+    oklch(var(--wal-l-signal-ink-light) min(var(--wal-good-chroma), var(--wal-good-ink-chroma)) var(--wal-good-hue)),
+    oklch(var(--wal-l-signal-ink-dark)  min(var(--wal-good-chroma), var(--wal-good-ink-chroma)) var(--wal-good-hue)));
+  --wal-good-soft: color-mix(in oklch, var(--wal-good) 14%, transparent);
+
+  --wal-bad: light-dark(
+    oklch(var(--wal-l-bad-light) var(--wal-bad-chroma) var(--wal-bad-hue)),
+    oklch(var(--wal-l-bad-dark)  var(--wal-bad-chroma) var(--wal-bad-hue)));
+  --wal-bad-ink: light-dark(
+    oklch(var(--wal-l-signal-ink-light) min(var(--wal-bad-chroma), var(--wal-bad-ink-chroma)) var(--wal-bad-hue)),
+    oklch(var(--wal-l-signal-ink-dark)  min(var(--wal-bad-chroma), var(--wal-bad-ink-chroma)) var(--wal-bad-hue)));
+  --wal-bad-soft: color-mix(in oklch, var(--wal-bad) 14%, transparent);
+
+  --wal-warn: light-dark(
+    oklch(var(--wal-l-warn-light) var(--wal-warn-chroma) var(--wal-warn-hue)),
+    oklch(var(--wal-l-warn-dark)  var(--wal-warn-chroma) var(--wal-warn-hue)));
+  --wal-warn-ink: light-dark(
+    oklch(var(--wal-l-signal-ink-light) min(var(--wal-warn-chroma), var(--wal-warn-ink-chroma)) var(--wal-warn-hue)),
+    oklch(var(--wal-l-signal-ink-dark)  min(var(--wal-warn-chroma), var(--wal-warn-ink-chroma)) var(--wal-warn-hue)));
+  --wal-warn-soft: color-mix(in oklch, var(--wal-warn) 14%, transparent);
+
+  --wal-info: light-dark(
+    oklch(var(--wal-l-info-light) var(--wal-info-chroma) var(--wal-info-hue)),
+    oklch(var(--wal-l-info-dark)  var(--wal-info-chroma) var(--wal-info-hue)));
+  --wal-info-ink: light-dark(
+    oklch(var(--wal-l-signal-ink-light) min(var(--wal-info-chroma), var(--wal-info-ink-chroma)) var(--wal-info-hue)),
+    oklch(var(--wal-l-signal-ink-dark)  min(var(--wal-info-chroma), var(--wal-info-ink-chroma)) var(--wal-info-hue)));
+  --wal-info-soft: color-mix(in oklch, var(--wal-info) 14%, transparent);
+
   /* ── Shadow colour ──
      light-dark() takes colours, not whole shadow values, so the mode split
      lives in the colour; the geometry is in the next rule. */
@@ -666,6 +790,10 @@ table {
   --wal-gold-fg:   oklch(16% 0.02 var(--wal-gold-hue));
   --wal-olive-fg:  light-dark(oklch(97% 0.01 var(--wal-olive-hue)),  oklch(16% 0.02 var(--wal-olive-hue)));
   --wal-cool-fg:   light-dark(oklch(97% 0.01 var(--wal-cool-hue)),   oklch(16% 0.02 var(--wal-cool-hue)));
+  --wal-good-fg:   light-dark(oklch(97% 0.01 var(--wal-good-hue)),   oklch(16% 0.02 var(--wal-good-hue)));
+  --wal-bad-fg:    light-dark(oklch(97% 0.01 var(--wal-bad-hue)),    oklch(16% 0.02 var(--wal-bad-hue)));
+  --wal-warn-fg:   oklch(16% 0.02 var(--wal-warn-hue));
+  --wal-info-fg:   light-dark(oklch(97% 0.01 var(--wal-info-hue)),   oklch(16% 0.02 var(--wal-info-hue)));
 
   /* ── Automatic foreground contrast ──
      The single most tedious part of hand-theming: every time you rotate a cue
@@ -716,24 +844,44 @@ table {
       oklch(from oklch(var(--wal-l-accent-dark)  var(--wal-accent-chroma) var(--wal-accent-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
     --wal-bloom-fg: light-dark(
-      oklch(from oklch(var(--wal-l-bloom-light) var(--wal-bloom-chroma) var(--wal-bloom-hue))
+      oklch(from oklch(var(--wal-l-bloom-light) var(--wal-bloom-c) var(--wal-bloom-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
-      oklch(from oklch(var(--wal-l-bloom-dark)  var(--wal-bloom-chroma) var(--wal-bloom-hue))
+      oklch(from oklch(var(--wal-l-bloom-dark)  var(--wal-bloom-c) var(--wal-bloom-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
     --wal-gold-fg: light-dark(
-      oklch(from oklch(var(--wal-l-gold-light) var(--wal-gold-chroma) var(--wal-gold-hue))
+      oklch(from oklch(var(--wal-l-gold-light) var(--wal-gold-c) var(--wal-gold-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
-      oklch(from oklch(var(--wal-l-gold-dark)  var(--wal-gold-chroma) var(--wal-gold-hue))
+      oklch(from oklch(var(--wal-l-gold-dark)  var(--wal-gold-c) var(--wal-gold-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
     --wal-olive-fg: light-dark(
-      oklch(from oklch(var(--wal-l-olive-light) var(--wal-olive-chroma) var(--wal-olive-hue))
+      oklch(from oklch(var(--wal-l-olive-light) var(--wal-olive-c) var(--wal-olive-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
-      oklch(from oklch(var(--wal-l-olive-dark)  var(--wal-olive-chroma) var(--wal-olive-hue))
+      oklch(from oklch(var(--wal-l-olive-dark)  var(--wal-olive-c) var(--wal-olive-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
     --wal-cool-fg: light-dark(
-      oklch(from oklch(var(--wal-l-cool-light) var(--wal-cool-chroma) var(--wal-cool-hue))
+      oklch(from oklch(var(--wal-l-cool-light) var(--wal-cool-c) var(--wal-cool-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
-      oklch(from oklch(var(--wal-l-cool-dark)  var(--wal-cool-chroma) var(--wal-cool-hue))
+      oklch(from oklch(var(--wal-l-cool-dark)  var(--wal-cool-c) var(--wal-cool-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
+    --wal-good-fg: light-dark(
+      oklch(from oklch(var(--wal-l-good-light) var(--wal-good-chroma) var(--wal-good-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
+      oklch(from oklch(var(--wal-l-good-dark)  var(--wal-good-chroma) var(--wal-good-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
+    --wal-bad-fg: light-dark(
+      oklch(from oklch(var(--wal-l-bad-light) var(--wal-bad-chroma) var(--wal-bad-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
+      oklch(from oklch(var(--wal-l-bad-dark)  var(--wal-bad-chroma) var(--wal-bad-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
+    --wal-warn-fg: light-dark(
+      oklch(from oklch(var(--wal-l-warn-light) var(--wal-warn-chroma) var(--wal-warn-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
+      oklch(from oklch(var(--wal-l-warn-dark)  var(--wal-warn-chroma) var(--wal-warn-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
+    --wal-info-fg: light-dark(
+      oklch(from oklch(var(--wal-l-info-light) var(--wal-info-chroma) var(--wal-info-hue))
+            clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h),
+      oklch(from oklch(var(--wal-l-info-dark)  var(--wal-info-chroma) var(--wal-info-hue))
             clamp(0.16, (0.57 - l) * 1000, 0.97) calc(c * 0.08) h));
   }
 }
@@ -772,7 +920,13 @@ table {
   /* The standard rule, as one shorthand, so a component never states a
      width of its own and --wal-hairline reaches every border. Declared here
      rather than in :root because it has to pick up this scope's --wal-line. */
-  --wal-border: var(--wal-hairline) solid var(--wal-line);
+  --wal-border: var(--wal-hairline) var(--wal-rule-style, solid) var(--wal-line);
+
+  /* The ledge a plain pressable stands on (04-components.css, Buttons):
+     between a rule and a control's edge, so a thing on a ledge reads as
+     raised without reading as outlined. Here, beside the rules, because a
+     finish's --wal-line-boost moves it with them. */
+  --wal-lip: color-mix(in oklch, var(--wal-line-input) 45%, var(--wal-line-soft));
 
   /* ── Shadows ──
      --wal-elevation scales the offsets, which is how a flat finish stays flat
@@ -780,6 +934,34 @@ table {
   --wal-shadow:    0 calc(20px * var(--wal-elevation)) calc(44px * var(--wal-elevation)) -18px var(--wal-shadow-ink);
   --wal-shadow-sm: 0 calc(4px  * var(--wal-elevation)) calc(12px * var(--wal-elevation)) -4px  var(--wal-shadow-ink-sm);
   --wal-shadow-lg: 0 calc(32px * var(--wal-elevation)) calc(64px * var(--wal-elevation)) -24px var(--wal-shadow-ink-lg);
+
+  /* ── Spacing ──
+     The stock scale, times --wal-density. At 1 these are the values walnut
+     has always had. A dense finish (receipt) closes the room up; an airy one
+     (editorial) opens it. */
+  --wal-space-xs:  calc(0.25rem * var(--wal-density));
+  --wal-space-sm:  calc(0.5rem  * var(--wal-density));
+  --wal-space-md:  calc(1rem    * var(--wal-density));
+  --wal-space-lg:  calc(1.5rem  * var(--wal-density));
+  --wal-space-xl:  calc(2.5rem  * var(--wal-density));
+  --wal-space-2xl: calc(4rem    * var(--wal-density));
+  --wal-space-3xl: calc(6rem    * var(--wal-density));
+
+  /* ── Type scale ──
+     A modular scale: every step is the last times --wal-type-ratio, from a
+     body of --wal-type-base rem. At the stock 1 and 1.2 these land on the
+     minor third walnut has always shipped (0.694rem … 3.583rem). 1.125 is a
+     tight tool; 1.333 and up is a magazine, where the headlines do the work. */
+  --wal-text-xs:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), -2));
+  --wal-text-sm:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), -1));
+  --wal-text-base: calc(1rem * var(--wal-type-base));
+  --wal-text-md:   calc(1rem * var(--wal-type-base) * var(--wal-type-ratio));
+  --wal-text-lg:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 2));
+  --wal-text-xl:   calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 3));
+  --wal-text-2xl:  calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 4));
+  --wal-text-3xl:  calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 5));
+  --wal-text-4xl:  calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 6));
+  --wal-text-5xl:  calc(1rem * var(--wal-type-base) * pow(var(--wal-type-ratio), 7));
 }
 
 
@@ -802,17 +984,8 @@ table {
      differ from the data voice even though both default to mono. */
   --wal-font-label: var(--wal-font-mono);
 
-  /* Type scale — minor third (1.2) */
-  --wal-text-xs:   0.694rem;   /* ~11.1px */
-  --wal-text-sm:   0.833rem;   /* ~13.3px */
-  --wal-text-base: 1rem;       /* 16px */
-  --wal-text-md:   1.2rem;     /* ~19.2px */
-  --wal-text-lg:   1.44rem;    /* ~23px */
-  --wal-text-xl:   1.728rem;   /* ~27.6px */
-  --wal-text-2xl:  2.074rem;   /* ~33.2px */
-  --wal-text-3xl:  2.488rem;   /* ~39.8px */
-  --wal-text-4xl:  2.986rem;   /* ~47.8px */
-  --wal-text-5xl:  3.583rem;   /* ~57.3px */
+  /* The type scale is derived from --wal-type-base and --wal-type-ratio,
+     with the spacing, in WHAT A FINISH SCALES above. */
 }
 
 }
@@ -860,15 +1033,24 @@ body::after {
 }
 
 /* ─── Headings ─── */
+/* The display voice is the finish's: weight, tracking, leading, case and
+   style are tokens (01-tokens.css), so an editorial finish can set light
+   italic headlines and a receipt finish uppercase ones without a rule here.
+   h1 takes the whole tracking, h2 two thirds and h3 a third, as before. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--wal-font-display);
+  /* --wal-display-face is the finish's headline face (a serif for editorial,
+     the mono for receipt); unset, it is the page's display face. */
+  font-family: var(--wal-display-face, var(--wal-font-display));
   color: var(--wal-text);
-  font-weight: 700;
+  font-weight: var(--wal-display-weight);
+  font-style: var(--wal-display-style, normal);
+  text-transform: var(--wal-display-case, none);
+  line-height: var(--wal-display-leading);
 }
 
-h1 { font-size: clamp(var(--wal-text-3xl), 7vw, var(--wal-text-5xl)); letter-spacing: -0.03em; }
-h2 { font-size: clamp(var(--wal-text-2xl), 4.5vw, var(--wal-text-4xl)); letter-spacing: -0.02em; }
-h3 { font-size: var(--wal-text-xl); letter-spacing: -0.01em; }
+h1 { font-size: clamp(var(--wal-text-3xl), 7vw, var(--wal-text-5xl)); letter-spacing: calc(var(--wal-display-tracking) * 1em); }
+h2 { font-size: clamp(var(--wal-text-2xl), 4.5vw, var(--wal-text-4xl)); letter-spacing: calc(var(--wal-display-tracking) * 0.667em); }
+h3 { font-size: var(--wal-text-xl); letter-spacing: calc(var(--wal-display-tracking) * 0.333em); }
 h4 { font-size: var(--wal-text-lg); }
 h5 { font-size: var(--wal-text-md); }
 h6 { font-size: var(--wal-text-base); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -1458,7 +1640,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     /* Own token, not --wal-radius-full directly: a consumer with square
        geometry can flatten buttons without also flattening chips and badges. */
     border-radius: var(--wal-btn-radius, var(--wal-radius-full));
-    padding: 0.65rem 1.3rem;
+    padding: calc(0.65rem * var(--wal-density)) calc(1.3rem * var(--wal-density));
     cursor: pointer;
     text-decoration: none;
     border: var(--wal-hairline) solid transparent;
@@ -1480,27 +1662,43 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     }
 
     &.wal-btn-sm {
-      padding: 0.4rem 1rem;
+      padding: calc(0.4rem * var(--wal-density)) calc(1rem * var(--wal-density));
       font-size: var(--wal-text-xs);
     }
 
     &.wal-btn-lg {
-      padding: 0.85rem 1.75rem;
+      padding: calc(0.85rem * var(--wal-density)) calc(1.75rem * var(--wal-density));
       font-size: var(--wal-text-base);
     }
 
+    /* ── The lip ──
+       With --wal-press above 0 (the tactile finish sets it), a button sits
+       on a hard ledge of its own colour, darker, and sinks into it when
+       pressed: the ledge is a shadow with no blur, and the press moves the
+       face down by exactly its depth. At 0 the ledge is a shadow of no size
+       and every button looks as it always has. A variant names its ledge in
+       --wal-btn-lip; a fill utility (.wal-fill-good, …) names its own. */
+    box-shadow: 0 var(--wal-press) 0 var(--wal-btn-lip, var(--wal-lip));
+
+    &:active {
+      transform: translateY(var(--wal-press));
+      box-shadow: 0 0 0 var(--wal-btn-lip, var(--wal-lip));
+    }
+
     &.wal-btn-primary {
+      --wal-btn-lip: var(--wal-accent-lip);
       background: var(--wal-accent);
       color: var(--wal-accent-fg);
-      
+
       &:hover {
         background: var(--wal-accent-hover);
         transform: translateY(-2px);
-        box-shadow: var(--wal-shadow-sm);
+        box-shadow: 0 var(--wal-press) 0 var(--wal-btn-lip), var(--wal-shadow-sm);
       }
-      
+
       &:active {
-        transform: translateY(0);
+        transform: translateY(var(--wal-press));
+        box-shadow: 0 0 0 var(--wal-btn-lip);
       }
     }
 
@@ -1519,6 +1717,8 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     }
 
     &.wal-btn-ghost {
+      /* A ghost has no face to stand on a ledge. */
+      --wal-btn-lip: transparent;
       background: transparent;
       color: var(--wal-text);
 
@@ -1705,7 +1905,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     align-items: center;
     font-family: var(--wal-font-label);
     font-size: var(--wal-text-xs);
-    padding: 0.2rem 0.6rem;
+    padding: calc(0.2rem * var(--wal-density)) calc(0.6rem * var(--wal-density));
     /* Own token so a consumer with square geometry can flatten chips
        independently of buttons and badges. */
     border-radius: var(--wal-chip-radius, var(--wal-radius-full));
@@ -1850,7 +2050,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
       font-size: var(--wal-text-sm);
       color: var(--wal-text);
       padding: var(--wal-space-md) var(--wal-space-lg);
-      border-bottom: var(--wal-hairline) solid var(--wal-line-soft);
+      border-bottom: var(--wal-hairline) var(--wal-rule-style, solid) var(--wal-line-soft);
     }
 
     tbody tr:nth-child(even) {
@@ -1983,7 +2183,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     background: var(--wal-surface);
     border: var(--wal-hairline) solid var(--wal-line-input);
     border-radius: var(--wal-radius-sm);
-    padding: 0.65rem 1rem;
+    padding: calc(0.65rem * var(--wal-density)) calc(1rem * var(--wal-density));
     font-family: var(--wal-font-body);
     font-size: var(--wal-text-sm);
     color: var(--wal-text);
@@ -2108,7 +2308,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 0.15rem 0.5rem;
+    padding: calc(0.15rem * var(--wal-density)) calc(0.5rem * var(--wal-density));
     /* Own token so a consumer with square geometry can flatten badges
        independently of buttons and chips. */
     border-radius: var(--wal-badge-radius, var(--wal-radius-full));
@@ -2140,6 +2340,12 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
       background: var(--wal-cool-soft);
       color: var(--wal-cool-ink);
     }
+
+    /* Signals: the four that mean something (01-tokens.css, Signals). */
+    &.wal-badge-good { background: var(--wal-good-soft); color: var(--wal-good-ink); }
+    &.wal-badge-bad  { background: var(--wal-bad-soft);  color: var(--wal-bad-ink); }
+    &.wal-badge-warn { background: var(--wal-warn-soft); color: var(--wal-warn-ink); }
+    &.wal-badge-info { background: var(--wal-info-soft); color: var(--wal-info-ink); }
   }
 
   /* ═══ 15. Dialog ═══
@@ -3417,7 +3623,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
     align-items: center;
     gap: 0.6rem;
     min-inline-size: 11rem;
-    padding: 0.5rem 0.75rem;
+    padding: calc(0.5rem * var(--wal-density)) calc(0.75rem * var(--wal-density));
     border: var(--wal-border);
     border-color: var(--wal-line-input);
     border-radius: var(--wal-radius);
@@ -3435,7 +3641,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      padding: 0.5rem 0.6rem;
+      padding: calc(0.5rem * var(--wal-density)) calc(0.6rem * var(--wal-density));
       border-radius: calc(var(--wal-radius) - 0.2rem);
       font: 500 var(--wal-text-sm)/1.2 var(--wal-font-body);
       color: var(--wal-text);
@@ -3539,7 +3745,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
       gap: 0.6rem;
       align-items: center;
       inline-size: 100%;
-      padding: 0.5rem 0.65rem;
+      padding: calc(0.5rem * var(--wal-density)) calc(0.65rem * var(--wal-density));
       border: 0;
       border-radius: calc(var(--wal-radius) - 0.2rem);
       background: none;
@@ -4188,6 +4394,49 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
 ═══════════════════════════════════════════════════ */
 
 
+/* ═══ EVERY FINISH STARTS FROM STOCK ═══
+   A finish states only what it changes, so this rule first returns every
+   finish-owned token to stock on any element that names a finish. That is
+   what lets finishes nest: a tactile card inside an editorial page does not
+   inherit editorial's serif or its ratio, because naming tactile began from
+   stock. It cannot `unset` them: these tokens inherit, so unset means
+   inherit, which is the finish being opted out of. `initial` on a registered
+   token is its registered stock value (01-tokens.css); on an unregistered one
+   it is "no value", and every reader falls back to its default. The tokens
+   that are neither are stated.
+
+   build.js checks that no palette declares any token named here or below:
+   a finish owns geometry and voice, never a colour, and a palette never
+   owns geometry or voice. */
+[data-finish] {
+  --wal-radius:       initial;
+  --wal-radius-sm:    initial;
+  --wal-radius-lg:    initial;
+  --wal-btn-radius:   initial;
+  --wal-chip-radius:  initial;
+  --wal-badge-radius: initial;
+  --wal-corner-shape: initial;
+  --wal-elevation:    initial;
+  --wal-wash:         initial;
+  --wal-hairline:     initial;
+  --wal-line-boost:   initial;
+  --wal-tooth:        initial;
+  --wal-rule-style:   solid;
+  --wal-tracking-label: 0.1em;
+  --wal-font-label:   var(--wal-font-mono);
+  --wal-type-base:    initial;
+  --wal-type-ratio:   initial;
+  --wal-density:      initial;
+  --wal-press:        initial;
+  --wal-display-face: initial;
+  --wal-display-weight:   initial;
+  --wal-display-tracking: initial;
+  --wal-display-leading:  initial;
+  --wal-display-case:  none;
+  --wal-display-style: normal;
+}
+
+
 /* ═══ CATALOGUE ═══
    A 1960s parts catalogue: square corners, visible rules, tabular figures,
    type set in the label voice, no glow and almost no shadow. Everything is
@@ -4238,6 +4487,10 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
      that lists [data-finish], so it re-derives on this element. */
   --wal-line-boost: 1.7;
 
+  /* Headings lose a weight step: a catalogue's hierarchy comes from rules
+     and numbering, not from typographic shouting. */
+  --wal-display-weight: 600;
+
   /* ── Stock ──
      Printed matter has a tooth. Fine fibres over a soft mottle, as grey that
      every paper multiplies into its own colour (04-components.css, 32. Stock),
@@ -4247,14 +4500,7 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
   --wal-tooth: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='t' x='0' y='0' width='100%' height='100%' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='3' stitchTiles='stitch' result='f'/><feTurbulence type='fractalNoise' baseFrequency='0.018' numOctaves='2' seed='8' stitchTiles='stitch' result='m'/><feComposite in='f' in2='m' operator='arithmetic' k1='0' k2='0.7' k3='0.3' k4='0'/><feColorMatrix values='-0.14 0 0 0 1.07 -0.14 0 0 0 1.07 -0.14 0 0 0 1.07 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23t)'/></svg>");
 
   /* ─── Headings ───
-     Tighter and quieter. A catalogue's hierarchy comes from rules and
-     numbering, not from typographic shouting, so headings lose a weight step
-     and gain balanced wrapping. */
-  h1, h2, h3, h4 {
-    font-weight: 600;
-    text-wrap: balance;
-  }
-
+     An h2 sets a little tighter than the display tracking gives it. */
   h2 { letter-spacing: -0.015em; }
 
   /* Tabular figures everywhere numbers are read in a column. */
@@ -4334,28 +4580,171 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
 
 
 /* ═══ SOFT ═══
-   The stock finish, named so it can be asked for explicitly — useful when a
-   subtree should opt out of an inherited catalogue finish. It cannot simply
-   `unset` them: these tokens inherit, so unset means inherit, which is the
-   catalogue it is opting out of. `initial` is the next best thing. On a
-   registered token it is the registered stock value (01-tokens.css), so the
-   numbers are not restated here; on the unregistered per-component radii it
-   is "no value", and each component falls back to its pill. The two tokens
-   that are neither are stated. */
+   The stock finish, named so it can be asked for explicitly: useful when a
+   subtree should opt out of an inherited finish. Everything it does is in
+   EVERY FINISH STARTS FROM STOCK, at the top of this file. */
 [data-finish="soft"] {
-  --wal-radius:       initial;
-  --wal-radius-sm:    initial;
-  --wal-radius-lg:    initial;
-  --wal-btn-radius:   initial;
-  --wal-chip-radius:  initial;
-  --wal-badge-radius: initial;
-  --wal-corner-shape: initial;
-  --wal-elevation:    initial;
-  --wal-wash:         initial;
-  --wal-line-boost:   initial;
-  --wal-tooth:        initial;
   --wal-tracking-label: 0.1em;
-  --wal-font-label:   var(--wal-font-mono);
+}
+
+
+/* ═══ EDITORIAL ═══
+   A magazine. The hierarchy is typographic: a serif headline set large and
+   light over a wide ratio, generous room, square corners, rules instead of
+   boxes. Nothing floats and nothing glows; a card is a column under a rule.
+
+       <html class="wal-bone" data-finish="editorial"> */
+[data-finish="editorial"] {
+  --wal-radius:       0px;
+  --wal-radius-sm:    0px;
+  --wal-radius-lg:    0px;
+  --wal-btn-radius:   1px;
+  --wal-chip-radius:  1px;
+  --wal-badge-radius: 1px;
+  --wal-elevation:    0;
+  --wal-wash:         0;
+  --wal-line-boost:   1.25;
+
+  /* A perfect fourth: an h1 sits three steps above an h3 rather than two,
+     so a headline can carry a page by size alone. The room opens with it. */
+  --wal-type-ratio:   1.333;
+  --wal-density:      1.15;
+
+  /* Book weight, tight leading, a little negative tracking: the colour of a
+     serif headline, not of a bold sans one. */
+  --wal-display-face:     var(--wal-font-serif);
+  --wal-display-weight:   500;
+  --wal-display-tracking: -0.02;
+  --wal-display-leading:  1.04;
+
+  /* Labels in the body face, set wide: a magazine's section names, not a
+     catalogue's typewriter. */
+  --wal-font-label:     var(--wal-font-body);
+  --wal-tracking-label: 0.16em;
+}
+
+/* A card is a column under a rule: no stock, no box, no lift. The rule is in
+   the text colour, the way a magazine prints its column rules in the ink. */
+[data-finish="editorial"] .wal-card {
+  background: transparent;
+  border-width: 0;
+  border-block-start: var(--wal-hairline) var(--wal-rule-style, solid) var(--wal-text);
+  border-radius: 0;
+  padding-inline: 0;
+
+  &:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+[data-finish="editorial"] .wal-nav {
+  background: var(--wal-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: var(--wal-hairline) solid var(--wal-text);
+}
+
+[data-finish="editorial"] .wal-hero .wal-hero-glow { display: none; }
+
+
+/* ═══ TACTILE ═══
+   A toy, or a good game's menu: squircle shapes, chunky edges, heavy
+   headlines, and everything you press standing on a ledge of its own colour
+   that it sinks into when pressed. The ledge is the one loud idea; the wash
+   and the shadows stay modest so that it can be.
+
+       <html class="wal-cafe" data-finish="tactile"> */
+[data-finish="tactile"] {
+  --wal-radius:       18px;
+  --wal-radius-sm:    10px;
+  --wal-radius-lg:    24px;
+  --wal-btn-radius:   14px;
+  --wal-corner-shape: squircle;
+  --wal-hairline:     2px;
+  --wal-line-boost:   1.15;
+  --wal-elevation:    0.5;
+  --wal-wash:         0.35;
+
+  /* The ledge: deep enough to read as a thing you press, shallow enough that
+     a row of buttons still lines up with the text beside it. */
+  --wal-press: 4px;
+
+  --wal-type-ratio:       1.25;
+  --wal-display-weight:   800;
+  --wal-display-tracking: -0.025;
+  --wal-display-leading:  1.05;
+
+  /* Labels in the display face, barely tracked: chunky, not catalogued. */
+  --wal-font-label:     var(--wal-font-display);
+  --wal-tracking-label: 0.04em;
+}
+
+/* A button does not lift on hover: it already stands on its ledge, and the
+   press is the motion. A card stands on one too. */
+[data-finish="tactile"] .wal-btn:hover { transform: none; }
+
+[data-finish="tactile"] .wal-card {
+  box-shadow: 0 var(--wal-press) 0 var(--wal-lip);
+
+  &:hover {
+    transform: none;
+    box-shadow: 0 var(--wal-press) 0 var(--wal-lip);
+  }
+}
+
+
+/* ═══ RECEIPT ═══
+   Thermal print. Headlines in the mono, uppercase and set close; the rules
+   are perforations; corners are square and almost nothing casts. Dense,
+   because a receipt is paid for by the inch.
+
+       <html class="wal-press" data-finish="receipt"> */
+[data-finish="receipt"] {
+  --wal-radius:       0px;
+  --wal-radius-sm:    0px;
+  --wal-radius-lg:    0px;
+  --wal-btn-radius:   0px;
+  --wal-chip-radius:  0px;
+  --wal-badge-radius: 0px;
+  --wal-elevation:    0.15;
+  --wal-wash:         0;
+  --wal-line-boost:   1.5;
+  --wal-rule-style:   dashed;
+
+  /* A tight ratio and a closed-up room: a receipt's hierarchy is a size or
+     two, and capitals. */
+  --wal-type-ratio: 1.15;
+  --wal-density:    0.85;
+
+  --wal-display-face:     var(--wal-font-mono);
+  --wal-display-weight:   700;
+  --wal-display-tracking: 0.02;
+  --wal-display-leading:  1.08;
+  --wal-display-case:     uppercase;
+
+  --wal-font-label:     var(--wal-font-mono);
+  --wal-tracking-label: 0.08em;
+
+  /* Every figure lines up, as a till prints it. */
+  .wal-metric-value,
+  .wal-stat-value,
+  .wal-plate dd,
+  .wal-table td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+[data-finish="receipt"] .wal-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-finish="receipt"] .wal-table tbody tr:nth-child(even) { background: none; }
+
+[data-finish="receipt"] .wal-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 }
@@ -4582,6 +4971,52 @@ html::-webkit-scrollbar-thumb:hover { background: var(--wal-accent); }
 .wal-fill-cool { background-color: var(--wal-cool); color: var(--wal-cool-fg); }
 /* Any colour as a fill, with .wal-tint naming it (04-components.css, 38. Tint). */
 .wal-fill-tint { background-color: var(--wal-tint-fill); color: var(--wal-tint-fg); }
+
+/* Signals as fills and washes. A fill also names the ledge a pressable
+   stands on, so a .wal-btn.wal-fill-good sits on a darker green. */
+.wal-fill-good { background-color: var(--wal-good); color: var(--wal-good-fg); --wal-btn-lip: color-mix(in oklch, var(--wal-good) 68%, black); }
+.wal-fill-bad  { background-color: var(--wal-bad);  color: var(--wal-bad-fg);  --wal-btn-lip: color-mix(in oklch, var(--wal-bad) 68%, black); }
+.wal-fill-warn { background-color: var(--wal-warn); color: var(--wal-warn-fg); --wal-btn-lip: color-mix(in oklch, var(--wal-warn) 68%, black); }
+.wal-fill-info { background-color: var(--wal-info); color: var(--wal-info-fg); --wal-btn-lip: color-mix(in oklch, var(--wal-info) 68%, black); }
+.wal-bg-good-soft { background-color: var(--wal-good-soft); }
+.wal-bg-bad-soft  { background-color: var(--wal-bad-soft); }
+.wal-bg-warn-soft { background-color: var(--wal-warn-soft); }
+.wal-bg-info-soft { background-color: var(--wal-info-soft); }
+.wal-color-good { color: var(--wal-good-ink); }
+.wal-color-bad  { color: var(--wal-bad-ink); }
+.wal-color-warn { color: var(--wal-warn-ink); }
+.wal-color-info { color: var(--wal-info-ink); }
+
+/* ── Pressable ──
+   Anything you press, given the button's ledge: an answer card, a tile, a
+   key. It stands on a --wal-press-deep ledge in --wal-btn-lip (the line,
+   unless a fill names its own) and sinks into it while pressed. Under a
+   finish with no press it is an ordinary element. */
+.wal-pressable {
+  box-shadow: 0 var(--wal-press) 0 var(--wal-btn-lip, var(--wal-lip));
+  transition: transform var(--wal-duration) var(--wal-ease), box-shadow var(--wal-duration) var(--wal-ease);
+
+  &:active, &[aria-pressed="true"], &.is-pressed {
+    transform: translateY(var(--wal-press));
+    box-shadow: 0 0 0 var(--wal-btn-lip, var(--wal-lip));
+  }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* ── Drop cap ──
+   The first letter of a paragraph, set three lines deep in the display face
+   and the accent's ink. Editorial's, but any page may have one. */
+.wal-dropcap::first-letter {
+  float: inline-start;
+  font-family: var(--wal-font-display);
+  font-weight: var(--wal-display-weight);
+  font-style: var(--wal-display-style, normal);
+  font-size: calc(var(--wal-text-base) * 3 * 1.65);
+  line-height: 0.82;
+  margin: 0.06em 0.08em 0 0;
+  color: var(--wal-accent-ink);
+}
 
 /* ── Display & Visibility ────────────────────────────────────────────── */
 
