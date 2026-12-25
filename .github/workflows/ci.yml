@@ -1,0 +1,44 @@
+name: ci
+
+# Build and test every pull request and every push to master. The build runs
+# its own guards (palettes, bundlers, the docs rewrite, the CSP hashes) and the
+# diff after it catches a change to src/ whose dist/ was never rebuilt, which
+# is what people install.
+#
+# walnut has no dependencies, so there is nothing to install.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - run: npm run build
+
+      - name: dist/ matches src/
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git --no-pager diff --stat
+            echo "::error::The build changed committed files. Run npm run build and commit the result."
+            exit 1
+          fi
+
+      - run: npm test
