@@ -130,6 +130,8 @@ function setParams(fn) {
 }
 
 function write(set, { keepColour = false } = {}) {
+  // An example site's finish and mode come off first: a vibe brings its own corners and type.
+  root.dispatchEvent(new CustomEvent("site-unlook", { detail: { palette: false } }));
   const keep = (p) => keepColour && LINKED.includes(p);
   for (const p of SET_VARS) if (!keep(p)) root.style.removeProperty(p);
   for (const [p, v] of Object.entries(varsOf(set))) if (!keep(p)) root.style.setProperty(p, v);

@@ -22,7 +22,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self' 'sha256-V39Cqo9kg/Zhcs52Kkc7RB8s9SZG+i0hMgB/+QNzVjk=' 'sha256-6siwWKmfDxH5mHHkegqBzGx5lpK94ydkyF3at70MVIk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-V39Cqo9kg/Zhcs52Kkc7RB8s9SZG+i0hMgB/+QNzVjk=' 'sha256-G8bu5ReZFlRSEGHlBShV608/Ho3FBRNb/XpmF1oSH8s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://picsum.photos https://fastly.picsum.photos; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'none'"
         },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "DENY" },
