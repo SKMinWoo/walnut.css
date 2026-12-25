@@ -352,13 +352,13 @@ const DOCS_PAGES = ["index.html"];
    off disk and in public/ alike, so they are copied as they are. sets.mjs is
    also imported by the vibe function (api/vibe.mjs), which Vercel bundles
    from the repo, not from public/. */
-const DOCS_MODULES = ["sets.mjs", "vibes.mjs", "studio.mjs"];
+const DOCS_MODULES = ["sets.mjs", "stage.mjs", "vibes.mjs", "studio.mjs"];
 const STYLESHEET_LINKS = /<link rel="stylesheet" href="\.\.\/dist\//g;
 
 /* Two more changes on the way to public/.
 
    The page links walnut.min.css there, not walnut.css: it is the file the
-   README says to install and the one the page's "under 18 KB" is measured
+   README says to install and the one the page's "under 20 KB" is measured
    on, so the site runs on what it ships, at a third of the bytes.
 
    Each dist/ URL also carries a hash of the file it names (?v=…). vercel.json

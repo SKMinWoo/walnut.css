@@ -138,8 +138,14 @@ test("a model that runs past its deadline is cancelled, and the rules answer", a
   const saved = { key: process.env.GEMINI_API_KEY, fallbacks: process.env.GEMINI_FALLBACK_MODELS, fetch: globalThis.fetch };
   process.env.GEMINI_API_KEY = "test-key";
   process.env.GEMINI_FALLBACK_MODELS = "none";
-  // A model that never answers: the request ends only when it is aborted.
-  globalThis.fetch = (_url, { signal }) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+  // A model that never answers: the request ends only when it is aborted. The
+  // timer stands in for the open socket a real request would hold: a timeout
+  // signal does not keep Node running by itself, so without it the process
+  // runs out of work and exits before the deadline fires.
+  globalThis.fetch = (_url, { signal }) => new Promise((_, reject) => {
+    const socket = setInterval(() => {}, 1000);
+    signal.addEventListener("abort", () => { clearInterval(socket); reject(signal.reason); });
+  });
   try {
     const started = Date.now();
     const r = await describeVibe("art deco hotel lobby", true, { deadlineMs: 60 });
