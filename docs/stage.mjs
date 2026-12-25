@@ -24,38 +24,43 @@ const linkTo = (name) => [...document.querySelectorAll('link[rel="stylesheet"]')
 const WALNUT = linkTo("dist/walnut.min.css") ?? linkTo("dist/walnut.css");
 
 /* ── The glass ── */
-const glass = $("glass");
+const glasses = [...document.querySelectorAll(".site-glass")];
 function cut() {
   // About 36px a pane, as reeded glass is at this size; fewer on a phone.
   const n = Math.max(13, Math.min(44, Math.round(innerWidth / 36)));
-  if (glass.childElementCount === n) return;
-  glass.style.setProperty("--n", n);
-  glass.replaceChildren(...Array.from({ length: n }, (_, i) => {
-    const pane = document.createElement("i");
-    pane.style.setProperty("--i", i);
-    pane.append(document.createElement("b"));
-    return pane;
-  }));
+  for (const glass of glasses) {
+    if (glass.childElementCount === n) continue;
+    glass.style.setProperty("--n", n);
+    glass.replaceChildren(...Array.from({ length: n }, (_, i) => {
+      const pane = document.createElement("i");
+      pane.style.setProperty("--i", i);
+      pane.append(document.createElement("b"));
+      return pane;
+    }));
+  }
 }
 cut();
 let settle = 0;
 addEventListener("resize", () => { clearTimeout(settle); settle = setTimeout(cut, 150); });
 
 // The shapes lean away from the pointer, a little, and stop when nobody can see them.
-if (!reduce.matches && matchMedia("(hover: hover)").matches) {
+const leans = !reduce.matches && matchMedia("(hover: hover)").matches;
+for (const glass of glasses) {
+  new IntersectionObserver(([e]) => glass.classList.toggle("is-seen", e.isIntersecting)).observe(glass);
+  if (!leans) continue;
   let to = 0, at = 0, frame = 0;
   const step = () => {
     at += (to - at) * 0.08;
     glass.style.setProperty("--lean", at.toFixed(4));
     frame = Math.abs(to - at) > 0.001 ? requestAnimationFrame(step) : 0;
   };
-  $("top").parentElement.addEventListener("pointermove", (e) => {
+  // The first glass also answers over the headline above it.
+  (glass.id === "glass" ? $("main") : glass.parentElement).addEventListener("pointermove", (e) => {
     if (!glass.classList.contains("is-seen")) return;
     to = e.clientX / innerWidth - 0.5;
     frame ||= requestAnimationFrame(step);
   }, { passive: true });
 }
-new IntersectionObserver(([e]) => glass.classList.toggle("is-seen", e.isIntersecting)).observe(glass);
 
 /* ── An example site ──
    Every number a palette can set goes back to walnut's own first, so what
@@ -140,9 +145,6 @@ function show(step) {
 }
 show("html");
 // The step crossing the middle of the screen is the one shown.
-new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) show(e.target.dataset.step);
-}, { rootMargin: "-55% 0px -45% 0px" }).observe(steps[0]);
 const middle = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) show(e.target.dataset.step);
 }, { rootMargin: "-55% 0px -45% 0px" });
